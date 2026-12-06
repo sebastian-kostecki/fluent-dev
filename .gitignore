@@ -1,0 +1,12 @@
+# Sub-repos: separate git repositories, cloned by scripts/clone.sh
+/bridge/
+/app/
+
+# Never commit learning data or secrets
+*.anki2
+*.anki21
+*.apkg
+*.colpkg
+.env
+*.json.bak
+angielski-kopia-*.json

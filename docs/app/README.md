@@ -1,0 +1,37 @@
+# App spec (draft)
+
+**Status:** draft, collects requirements; scope is agreed in roadmap milestone M8.
+
+The current tracker ("Codzienny angielski", a Claude artifact) is the working prototype. Every block below exists there today and is used daily.
+
+## Stack (proposal)
+
+Laravel + Inertia + Vue + PostgreSQL, deployed like the other kostecki.dev apps. An MCP server for Claude (e.g. Laravel's official MCP package), with the same OAuth model as anki-bridge.
+
+## Modules in the prototype
+
+| Module | What it does today |
+|--------|--------------------|
+| Today | Day of the 12-week plan; weekday blocks: quiet morning (Anki, word pack, "5 do użycia", short video, quiet gotowiec step or book) and spoken block (third-person minute, gotowiec aloud, AI conversation, cards); light Saturday, free Sunday; minimum day; rest day; catch-up conversations |
+| Plan | 12 weeks with theme, goal, gotowiec topic, phrases, glue phrases, listening and reading sources, grammar point; plan versions by date |
+| Prompts | Day-specific prompts: conversation, phrases before the conversation, cards from the conversation, sparring, drill, gotowiec check, diary |
+| Words | 50 words a week in 5 packs; self-test; "to learn" words exported to Anki |
+| 5 do użycia | Five words/phrases to use in today's conversation; proposals from Anki (anki-bridge) and from replacements of overused words |
+| Overused words | "Overused: … / Try: …" lines after each conversation; weekly ranking. From 2026-12-07 a **weekly replacement card** (made on Friday) replaces banned words |
+| Mistakes | Focus mistake of the week; open/mastered list with "came back" counter; oral drill (also practising alternatives for overused words) |
+| Gotowiec | Weekly 2-minute speech: write, check (3 files), record, steps through the week, pause counts Thu/Fri, linking words of the week |
+| Checkpoints | Every 4 weeks: two recordings, pauses, words per minute, self-ratings |
+| Books, free time | Graded-reader shelf with statuses; material lists by level |
+| Progress | Streak, activity heatmap, minutes per week, conversations per week, checkpoint table, weekly Anki summary |
+| Rules | The plan's rules and change log |
+
+## Data in the prototype (to migrate)
+
+The tracker can export a JSON backup ("Pobierz kopię"). Current documents: daily logs (`d<date>`: tasks, minutes, status, rating, note, `use`, `over`, checkpoint), `errors`, `vocab`, `gotowce` (per week: steps, pauses, links, replacements), `books`, `anki` (today's phrases), `ankiStats` (weekly summary). Migration = import of that JSON into the app's tables.
+
+## Open questions for M8
+
+- MVP scope: which modules first? (Proposal: Today, daily log, mistakes, "5 do użycia", import.)
+- Do plan contents (weeks, prompts, word packs) become data (editable in the app) or stay in code?
+- Phone use: responsive web is enough, or a PWA with offline support?
+- Visibility of the app repo: private, or public with the personal plan content moved to data?

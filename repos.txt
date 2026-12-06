@@ -1,0 +1,3 @@
+# <directory> <git url>   (cloned by scripts/clone.sh, ignored by this repo)
+bridge git@github.com:sebastian-kostecki/anki-bridge.git
+# app   git@github.com:sebastian-kostecki/fluent-dev-app.git   (uncomment when the repo exists)
