@@ -31,7 +31,7 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 ## M5 (short): cards straight to Anki
 
-"Karty z rozmowy" and the word packs go through `add_cards` (duplicates skipped, ElevenLabs audio added); no import files, no local ElevenLabs script. **Go back:** use the import file again; nothing to restore.
+"Karty z rozmowy", the word packs, the Monday cards (week's phrases, gotowiec) and the Saturday test words go through `add_cards` (both note types, duplicates skipped, ElevenLabs audio added); no import files, no local ElevenLabs script. **Go back:** use the import file again; nothing to restore.
 
 ## M6: scheduled tasks
 
