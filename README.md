@@ -8,7 +8,7 @@ This repo holds **project-wide documentation only**. Code lives in separate repo
 |-----------|------|------------|------------|
 | `bridge/` | [anki-bridge](https://github.com/sebastian-kostecki/anki-bridge) | public | Self-hosted Anki sync server + MCP server, so Claude can use the Anki collection without Anki running on a desktop |
 | `app/` | `fluent-dev-app` (not created yet) | private (to decide) | Future web app that replaces the current tracker ("Codzienny angielski") |
-| — | `kostecki-dev-infra` | private | Hosting: Traefik, networks, backups, monitoring; holds the anki-bridge deployment plan |
+| `infra/` | `kostecki-dev-infra` | private | Hosting: Traefik, networks, backups, monitoring; holds the anki-bridge deployment plan |
 
 ## Getting started
 
@@ -18,7 +18,7 @@ cd fluent-dev
 ./scripts/clone.sh        # clones or updates everything in repos.txt
 ```
 
-`bridge/` and `app/` are git-ignored here: commit in the repo whose files you change.
+`bridge/`, `app/` and `infra/` are git-ignored here: commit in the repo whose files you change. If you already have `kostecki-dev-infra` checked out next to this repo, link it instead of cloning twice: `ln -s ../kostecki-dev-infra infra`.
 
 ## Documentation
 

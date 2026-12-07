@@ -37,7 +37,7 @@ One change per session. A recurring bug class or pitfall → `/10x-lesson` (writ
 |------|------------|-----|
 | Code in `bridge` | M2, M3, M5, M7 | Full loop |
 | Manual steps (moving the collection, adding the claude.ai connector) | M4, M5 | Checklist in the milestone's change, or `/wizard`; no 10x chain |
-| Infra (Traefik, deploy, backups, scheduled tasks) | M3, M5, M6 | In `kostecki-dev-infra` (not cloned here yet) |
+| Infra (Traefik, deploy, backups, scheduled tasks) | M3, M5, M6 | In `infra/` (symlink to `kostecki-dev-infra`); its plans live in `infra/docs/superpowers/plans/` |
 | Cross-repo (REST between app and bridge) | M10 | Decision with the contract here first, then one change per repo |
 | App | M8 onward | After M6 has run for a few weeks: `/10x-shape` from `context/foundation/app/README.md` → `/10x-prd` → `/10x-bootstrapper` (stack already chosen: Laravel + Inertia + Vue) → the loop |
 
@@ -49,7 +49,6 @@ Skills are local only (`.claude/` is in `.git/info/exclude`). Update with:
 10x sync --tool claude-code --lang pl --no-course-rules
 ```
 
-## Open questions
+## Public `bridge`
 
-- `bridge` is public, so `bridge/context/` (research, plans, reviews) is public too. Either accept it and keep private data out, or exclude `context/changes/` and `context/archive/` locally in `bridge`.
-- Clone `kostecki-dev-infra` as a third sub-repo (add it to `repos.txt`)?
+`bridge/context/` (plans, research, reviews) is committed and public: the 10x process is part of the portfolio. Nothing private goes there: no personal learning data, domains, hosts, VPS paths, secrets, or content from this repo or `infra/`. Write about deployment generically ("the VPS", "the reverse proxy").

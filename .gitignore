@@ -1,6 +1,7 @@
 # Sub-repos: separate git repositories, cloned by scripts/clone.sh
 /bridge/
 /app/
+/infra
 
 # Never commit learning data or secrets
 *.anki2

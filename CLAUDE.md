@@ -1,10 +1,10 @@
 # fluent-dev: context for Claude Code
 
-You are in an umbrella repo. It contains **documentation only**; `bridge/` and `app/` are separate git repositories cloned by `scripts/clone.sh` and ignored here.
+You are in an umbrella repo. It contains **documentation only**; `bridge/`, `app/` and `infra/` are separate git repositories cloned by `scripts/clone.sh` and ignored here. On the owner's machine `infra/` is a symlink to `../kostecki-dev-infra` (one working copy).
 
 ## Rules
 
-- Commit in the repo whose files you change. Never commit `bridge/` or `app/` content to this repo, and never copy this repo's private docs into `bridge/` (it is public).
+- Commit in the repo whose files you change. Never commit `bridge/`, `app/` or `infra/` content to this repo, and never copy this repo's private docs or anything from `infra/` (domains, hosts, paths, secrets) into `bridge/` (it is public).
 - Before changing code in a sub-repo, read that repo's own `CLAUDE.md` and plans; they win for that repo.
 - Docs and comments in English. The owner reads Polish and English.
 - Respect the boundaries in [context/foundation/architecture.md](context/foundation/architecture.md). If a change needs to cross one, stop and ask.
@@ -12,14 +12,15 @@ You are in an umbrella repo. It contains **documentation only**; `bridge/` and `
 
 ## Working on sub-repos from here
 
-Development of `bridge/` and `app/` happens from this umbrella directory, so Claude's cwd is the umbrella, not the sub-repo.
+Development of `bridge/`, `app/` and `infra/` happens from this umbrella directory, so Claude's cwd is the umbrella, not the sub-repo.
 
 - 10x skills (`/10x-new`, `/10x-research`, `/10x-plan`, `/10x-implement`, `/10x-impl-review`, `/10x-archive`, `/10x-status`, ...) write and read `context/` relative to the cwd, i.e. the umbrella. Put each change where its files live:
   - code in a sub-repo → that repo's `context/` (`bridge/context/changes/...`, `app/context/...`);
   - docs, decisions, cross-repo contracts → this repo's `context/changes/`.
   If it is unclear which repo a change belongs to, ask. `/10x-status` must check every `context/changes/` (umbrella and sub-repos).
 - Full workflow (planning levels, the per-milestone loop): `context/foundation/workflow.md`.
-- Run git, tests, linters and build commands inside the sub-repo: `git -C bridge ...`, `(cd bridge && ...)`.
+- Run git, tests, linters and build commands inside the sub-repo: `git -C bridge ...`, `(cd bridge && ...)`. `infra` uses `master`, the others `main`.
+- `infra` hosts other apps too; touch only what the current change needs.
 - Claude Code loads only this repo's `.claude/settings.json`. Hooks or permissions defined in a sub-repo's `.claude/` do not apply here; if a sub-repo gets hooks, mirror them in this repo's settings.
 
 ## The system in one paragraph
@@ -34,4 +35,4 @@ Anki (desktop, AnkiDroid, own sync server) holds cards and review history. **ank
 - Decisions: `context/foundation/decisions/`
 - App spec draft: `context/foundation/app/README.md`
 - anki-bridge plan: `bridge/context/2026-12-04-anki-bridge-plan.md` (not yet committed in `bridge`)
-- Deployment plan: `kostecki-dev-infra/docs/superpowers/plans/2026-12-04-anki-bridge-deploy.md` (separate private repo, not cloned here)
+- Deployment plan: `infra/docs/superpowers/plans/2026-12-04-anki-bridge-deploy.md` (not yet committed in `infra`)
