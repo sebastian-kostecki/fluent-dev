@@ -22,8 +22,8 @@ Snapshot as of 2026-12-07. The app spec (`app/README.md`) lists its modules; thi
 | `vocab` | page | `s` {word id: {`s`: `umiem` / `jeszcze`, `at`, `n`}}; `n` = once marked "not yet", so it goes to Anki |
 | `gotowce` | page | {week: {`s` (steps done), `p4`, `p7` (pause counts Thu/Fri), `links` (linking words), `ban` (banned overused words), `swap` (replacement card), `act`}} |
 | `books` | page | `status` {book id: status}, `custom` [{`id`, `t`, `lvl`}] |
-| `anki` | **Claude** | `date`, `items` [{`en`, `pl`, `why`}] (today's phrase proposals). `why` is `pomyłka w ostatnim tygodniu` / `świeża karta` until M4, then `failed` / `fresh` as anki-bridge returns it; from M4 items also carry `id` (Anki note id). The page shows only `en` and `pl` |
-| `ankiStats` | **Claude** | `date`, `from`, `to`, `stats` [{`l`, `v`, `h`}] (6 tiles), `use` (chosen phrases still failed in Anki), `hard` [{`en`, `pl`, `wrong`, `n`}], `tips` |
+| `anki` | **Claude** | `date`, `items` [{`en`, `pl`, `why`}] (today's phrase proposals). `why` is `pomyłka w ostatnim tygodniu` / `świeża karta` until M4, then `failed` / `fresh` / `passive` as anki-bridge returns it (`passive`: a mature card without the `aktywne` tag, known but not yet used); from M4 items also carry `id` (Anki note id), and the document carries `today` {`review`, `new`, `overdue`} (today's Anki queue) and `lastReview` (newest synced review, for a sync warning). The page shows only `en` and `pl` until the M6 republish |
+| `ankiStats` | **Claude** | `date`, `from`, `to`, `stats` [{`l`, `v`, `h`}] (6 tiles; 7 from the M4 skill, which adds mature notes and puts minutes and young/mature retention into the hints; the page shows any number), `use` (chosen phrases still failed in Anki), `hard` [{`en`, `pl`, `wrong`, `n`}], `tips` |
 
 Rules Claude follows when writing: `db_get` first, then set with `ifVersion`; never change a day's `use` (the owner picks from the proposals).
 

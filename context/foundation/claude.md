@@ -50,7 +50,7 @@ Changes come in at M4 (connector and skill), M5 (write tools) and M6 (scheduled 
 
 | Name | Since | Gives Claude |
 |------|-------|--------------|
-| anki-bridge (custom connector in claude.ai, GitHub login) | M4 | `search_notes`, `get_notes`, `daily_phrases`, `week_stats`, `find_similar`, `sync_now`; from M5 `add_cards`, `update_note`, `suspend`/`unsuspend`, `add_tags`/`remove_tags`, `record_audio`. Works from any device, the computer can be off |
+| anki-bridge (custom connector in claude.ai, GitHub login) | M4 | `search_notes`, `get_notes`, `daily_phrases`, `today_status`, `week_stats`, `find_similar`, `sync_now`; from M5 `add_cards`, `update_note`, `suspend`/`unsuspend`, `add_tags`/`remove_tags`, `record_audio`. Works from any device, the computer can be off |
 | Tracker database | unchanged | as today |
 
 The local Anki MCP server is removed from Claude desktop at M4.
@@ -59,8 +59,8 @@ The local Anki MCP server is removed from Claude desktop at M4.
 
 `slowa-dnia-anki` switches to anki-bridge **at M4**, when the local MCP goes (draft: [`claude/drafts/slowa-dnia-anki/SKILL.md`](../../claude/drafts/slowa-dnia-anki/SKILL.md), pasted into claude.ai on the M4 switch day). It keeps both parts and the tracker details and holds only tracker rules; selection and reading of cards are anki-bridge's:
 
-- "słowa dnia": `daily_phrases` with `exclude` = `use` of today and the last 3 days; writes `anki` with the note `id` and `why` as returned (`failed` / `fresh`).
-- "podsumowanie": `week_stats` for this week (Monday to today) and the previous week, `search_notes` `total` for the `tag:aktywne` count; tiles, tips and the tracker's `use` / `used` stay in the skill.
+- "słowa dnia": `today_status` first (today's queue; `last_review` older than 36 hours means a device has probably not synced: the skill warns and goes on), then `daily_phrases` with `exclude` = `use` of today and the last 3 days; writes `anki` with the note `id` and `why` as returned (`failed` / `fresh` / `passive`), plus today's queue and `lastReview`.
+- "podsumowanie": `week_stats` for this week (Monday to today) and the previous week, `today_status` for `new_waiting`, `search_notes` `total` for the `tag:aktywne` count; tiles (7 instead of 6: minutes, young/mature retention and the mature count are new), tips and the tracker's `use` / `used` stay in the skill.
 - Runs without a person: on a tool error it writes nothing and ends with one line naming the error; dates are Europe/Warsaw.
 - No `Try` alternatives: the tracker offers them itself ("Zamienniki do 5 do użycia"); anki-bridge knows nothing about overused words.
 
@@ -70,8 +70,8 @@ Times are Europe/Warsaw.
 
 | Task | When | Reads | Writes |
 |------|------|-------|--------|
-| Today's phrases | Mon–Fri 5:20 | tracker `use` of today and the last 3 days; anki-bridge `daily_phrases` | tracker `anki` (never a day's `use`) |
-| Weekly summary | Fri 20:00 | anki-bridge `week_stats`, `search_notes` (`total`); tracker `use` and `used` of this week | tracker `ankiStats` |
+| Today's phrases | Mon–Fri 5:20 | tracker `use` of today and the last 3 days; anki-bridge `today_status`, `daily_phrases` | tracker `anki` (never a day's `use`) |
+| Weekly summary | Fri 20:00 | anki-bridge `week_stats`, `today_status`, `search_notes` (`total`); tracker `use` and `used` of this week | tracker `ankiStats` |
 
 Each task prompt names the skill and its part ("use the skill `slowa-dnia-anki`, part …"), so it does not depend on the skill's trigger phrase.
 | Later, not in M6: duplicate scan and cards with 3+ lapses | Sunday, time not set | anki-bridge `search_notes`, `find_similar` | proposals only; where they are stored is not decided |
@@ -85,6 +85,7 @@ At M6 the tracker is republished once (infra phase E2) with thin Anki prompts:
 - "Słowa dnia z Anki" and "Podsumowanie z Anki": only "use the skill `slowa-dnia-anki`" and the date; no copy of its rules, no tool names.
 - "Karty z rozmowy", words, the week's phrases, gotowiec file 3: what to card (how many, which type, which tags) and `add_cards` with structured fields; no HTML formats, no import file, no `sync`, no "Nagranie empty, my script records it later". Duplicates and ElevenLabs audio are the tool's job.
 - `ANKI_HOW` names the anki-bridge connector; "Anki desktop must be open" goes.
+- "5 do użycia" shows what the skill writes into `anki` since M4: the label covers all three groups, not only "phrases that were hard lately"; `passive` items are marked as known but not yet used; one line with today's queue (`today`); a warning when `lastReview` is older than 36 hours.
 - New Friday prompt next to the replacement card: when the card for next week is saved, its alternatives go to Anki through `add_cards`, one sentence about the owner's life per alternative, the alternative as the key phrase, the note "zamiast: <overused word>", tag `zamiennik`; duplicates skipped by the tool. Overused words themselves never become cards. Reason: the card changes every week, and without Anki an alternative stops being practised once it leaves the card (decided 2026-12-07).
 - Fixes from the audit: catch-up conversations get the v4/v5 extras like the daily prompt (otherwise "Karty z rozmowy" v5 asks for Better sentences that were never given); the Zasady tab drops imports and the 5–10 cards text, shows the current "Karty z rozmowy", and says the same about ElevenLabs as the routine; the drill says how part 1 works in voice mode; the Saturday conversation asks for used phrases once (in `Score`).
 - Conversation, sparring, drill and diary prompts are otherwise unchanged.
@@ -100,6 +101,14 @@ At M6 the tracker is republished once (infra phase E2) with thin Anki prompts:
 - `why` = `failed` / `fresh`; `en` has no commas or semicolons (the tracker splits `use` on both).
 - `add_cards` takes structured fields and owns the HTML formats and the key-phrase duplicate check (M5).
 - The skill drops `Try` alternatives (done in the current skill text) and its tag list matches the bridge's `PHRASE_TAGS`.
+
+### Added after the audit (2026-12-07)
+
+What Anki can tell the plan beyond the audit's contract, now in the bridge plan for M2 (`bridge/context/2026-12-04-anki-bridge-plan.md`):
+
+- `daily_phrases` gets a third group, `passive`: mature phrases (interval ≥ `MATURE_IVL`, 21 days) without the `aktywne` tag. `PASSIVE_N` (default 2) of the 8 places are kept for them, so phrases the owner knows from cards but has not used yet reach "5 do użycia". `why` = `failed` / `fresh` / `passive`.
+- New read-only tool `today_status`: today's queue with deck limits, overdue cards, `done`, what was studied today (reviews, new, minutes), a forecast, `new_waiting` (backlog of unstudied new cards) and `last_review` (a stale value means a device has not synced).
+- `week_stats` adds minutes, young/mature retention, mature notes at the start and end of the range, and reviews and retention by deck and by note type.
 
 ### Still open
 
