@@ -39,4 +39,4 @@ Anki (desktop, AnkiDroid, own sync server) holds cards and review history. **ank
 - Routine switches and rollback (M4, M6, M10): `context/foundation/transitions.md`
 - App spec draft: `context/foundation/app/README.md`
 - anki-bridge plan: `bridge/context/2026-12-04-anki-bridge-plan.md` (on branch `m2-mcp-readonly` in `bridge` until merged)
-- Deployment plan: `infra/docs/superpowers/plans/2026-12-04-anki-bridge-deploy.md` (on branch `docs/anki-bridge-deploy-plan` in `infra` until merged)
+- Deployment plan: `infra/docs/superpowers/plans/2026-12-04-anki-bridge-deploy.md`
