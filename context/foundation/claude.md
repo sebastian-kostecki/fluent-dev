@@ -2,7 +2,7 @@
 
 What Claude does in this project: skills, scheduled tasks, connectors and the prompts the tracker generates, and what each one reads and writes. Snapshot as of 2026-12-07, with the target state after M6 and M10.
 
-Claude keeps no state (architecture boundary rule 4): skills hold rules, everything that must last goes to the tracker (later the app) or to Anki. Skills and scheduled tasks live in the owner's claude.ai account, not in a repo. The skill holds the tracker's artifact id and the owner's user id; those values never go to a repo, so this file names them only as "the tracker id" and `<user id>`.
+Claude keeps no state (architecture boundary rule 4): skills hold rules, everything that must last goes to the tracker (later the app) or to Anki. Skills and scheduled tasks live in the owner's claude.ai account, not in a repo. The skill holds the tracker's artifact id and the owner's user id. The tracker's link is in [tracker.md](tracker.md) (allowed in this private repo only); the user id is not needed in any doc, so this file writes `<user id>`.
 
 Other connectors on the account (mail, drive and so on) are not part of this project and are not listed.
 

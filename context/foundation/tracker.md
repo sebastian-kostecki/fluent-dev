@@ -1,7 +1,7 @@
 # Tracker today: "Codzienny angielski"
 
 **What it is:** the working prototype of the app. A claude.ai artifact, one HTML page (~400 KB) used every day on the desktop and the phone.
-**Link:** https://claude.ai/artifact/X8odFcJqhxze6akXgFZobP (private to the owner's account)
+**Link:** https://claude.ai/artifact/X8odFcJqhxze6akXgFZobP (private to the owner's account). The tracker's id may appear in this private repo only, never in `bridge` or `infra` (decided 2026-12-07).
 **Future:** replaced by the app at M10 (see `roadmap.md`). Until then it stays in use and nothing in the routine changes before the related milestone is done.
 
 Snapshot as of 2026-12-07. The app spec (`app/README.md`) lists its modules; this file describes how it works and how each part moves to the app.
