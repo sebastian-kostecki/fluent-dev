@@ -14,6 +14,15 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 **Go / no-go:** Thursday 2026-12-17 evening. Go only when M3's "Done when" holds and the nightly dump on the server runs (infra C1). Otherwise the next possible Saturday is 2027-01-02 (2026-12-26 is a checkpoint day), and the later targets move with it.
 
+**Switch-day checklist** (moved here from the infra plan's former phase E1):
+
+1. Move the collection: bridge plan, phase 4 (desktop backup, Upload from the desktop, Download on AnkiDroid, check note count, media and a review from the phone).
+2. claude.ai → Settings → Connectors: add the anki-bridge custom connector (`/mcp` on the MCP host; the host is in the infra plan, "Values for this deployment") and log in with GitHub.
+3. Remove the local stdio Anki MCP server from Claude desktop.
+4. Skill: as in the table below; after pasting, check that claude.ai shows the draft's version line.
+5. Scheduled-task test, connector half ([claude.md](claude.md), "Still open").
+6. From the phone, computer off: "słowa dnia z Anki" and "podsumowanie z Anki" work.
+
 | | Before | After |
 |-|--------|-------|
 | Anki sync | desktop and AnkiDroid with AnkiWeb | both with the own sync server; the daily habit is the same |
@@ -38,6 +47,13 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 ## M6: scheduled tasks
 
 **Switch:** Sunday 2027-01-03 (set up the tasks); first morning run Monday 2027-01-04, first summary Friday 2027-01-08. Times: [claude.md](claude.md).
+
+**Switch-day checklist** (moved here from the infra plan's former phase E2, about 30 minutes):
+
+1. Both halves of the scheduled-task test have passed ([claude.md](claude.md), "Still open"). If not, stop and decide where M6 writes.
+2. In claude.ai, create the two scheduled tasks with the times and reads/writes in [claude.md](claude.md), "Scheduled tasks (M6)"; each task prompt names the skill and its part.
+3. Republish the tracker once with thin Anki prompts ([claude.md](claude.md), "Prompts from the tracker").
+4. Monday: the proposals are in the tracker by 5:45; Friday: the summary is there after 20:00 (roadmap M6, "Done when").
 
 | | Before | After |
 |-|--------|-------|

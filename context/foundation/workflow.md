@@ -36,8 +36,8 @@ One change per session. A recurring bug class or pitfall → `/10x-lesson` (writ
 | Kind | Milestones | How |
 |------|------------|-----|
 | Code in `bridge` | M2, M3, M5, M7 | Full loop |
-| Manual steps (moving the collection, adding the claude.ai connector) | M4, M5 | Checklist in the milestone's change, or `/wizard`; no 10x chain |
-| Infra (Traefik, deploy, backups, scheduled tasks) | M3, M5, M6 | In `infra/` (symlink to `kostecki-dev-infra`); its plans live in `infra/docs/superpowers/plans/` |
+| Manual steps (moving the collection, the claude.ai connector and skill, scheduled tasks, the tracker republish) | M4, M5, M6 | Switch-day checklists in `context/foundation/transitions.md`, or `/wizard`; no 10x chain |
+| Infra (Traefik, deploy, backups, monitoring) | M3, M4, M5 | In `infra/` (symlink to `kostecki-dev-infra`); its plans live in `infra/docs/superpowers/plans/` |
 | Cross-repo (REST between app and bridge) | M10 | Decision with the contract here first, then one change per repo |
 | App | M8 onward | After M6 has run for a few weeks: `/10x-shape` from `context/foundation/app/README.md` → `/10x-prd` → `/10x-bootstrapper` (stack already chosen: Laravel + Inertia + Vue) → the loop |
 
