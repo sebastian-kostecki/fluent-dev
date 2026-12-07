@@ -48,7 +48,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 
 ### M4. Real collection on own sync server, connector in claude.ai
 
-- **Phases:** bridge 4–5; infra E (connector part and the skill).
+- **Phases:** bridge 4–5; infra E1 (connector and skill).
 - **Done when:** desktop and AnkiDroid sync daily with the own server for a few days without a full-sync prompt; Claude on the phone gets today's phrases with the computer off; the skill `slowa-dnia-anki` uses `daily_phrases` and `week_stats` (the M4 draft in `claude/drafts/`); the local stdio Anki MCP server is removed from Claude desktop. The AnkiWeb account stays as a fallback until M7, unsynced ([transitions.md](transitions.md)).
 
 ### M5. Write tools, audio, backups, monitoring
@@ -58,7 +58,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 
 ### M6. Scheduled tasks
 
-- **Phases:** infra E (scheduled tasks; tracker republish).
+- **Phases:** infra E2 (scheduled tasks, tracker republish).
 - **Done when:** on a Monday at 5:45 today's phrases are in the tracker and nothing was opened on the computer; on Friday the weekly summary (`ankiStats`) is in the tracker without being asked for; the tracker is republished with thin Anki prompts ([claude.md](claude.md), "Prompts from the tracker") and its "Zasady" tab no longer lists imports or the local ElevenLabs script.
 
 ### M7. anki-bridge v1.0.0

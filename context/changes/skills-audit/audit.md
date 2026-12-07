@@ -170,14 +170,14 @@ Asked on 2026-12-07, bridge contracts first; the owner chose the recommended opt
 | D4 | `why` labels and separators (F17) | `why` = `failed` / `fresh`; `en` has no list separators (`,` `;`) | bridge plan; skill at M4; `tracker.md` |
 | D5 | `add_cards` input (F08, F09) | Structured fields; bridge formats both note types and reads them back with the same rules; duplicates also by key phrase | bridge plan (M5); tracker prompts at M6 |
 | D6 | `Try` alternatives in the skill (F03) | Removed; the tracker (later the app) offers them | skill now; `claude.md`, `tracker.md` |
-| D7 | When the skill moves to anki-bridge (F05) | At M4; a draft is written now (`claude/drafts/slowa-dnia-anki/SKILL.md`) | roadmap M4/M6, `transitions.md`, `claude.md`; infra plan phase E (follow-up below) |
+| D7 | When the skill moves to anki-bridge (F05) | At M4; a draft is written now (`claude/drafts/slowa-dnia-anki/SKILL.md`) | roadmap M4/M6, `transitions.md`, `claude.md`; infra plan phase E1/E2 |
 | D8 | Tracker's Anki prompts at the M6 republish | Thin: "słowa dnia" and "podsumowanie" only call the skill; card prompts give content and use `add_cards`; fix F04, F15, F18, F20 at the same time | `claude.md` (list of tracker changes for M6) |
 
 Not asked, decided as the audit's default (reversible, no contract change): the skill's tag query uses the bridge list now (F14); the M4 skill writes the note `id` into `anki.items` (F13), which the tracker ignores.
 
 **Follow-ups outside this repo:**
 
-- `infra` plan phase E (branch `docs/anki-bridge-deploy-plan`): move the line "Update the Claude skill `slowa-dnia-anki` …" to the connector part (M4) and replace the `week_stats` note in the Friday task with "`week_stats` has `ratings`; the `tag:aktywne` count comes from `search_notes` `total`". Not edited here: the brief limits changes to the umbrella and the bridge plan.
+- `infra` plan phase E (branch `docs/anki-bridge-deploy-plan`): split into E1 (connector and skill, M4) and E2 (scheduled tasks after a reachability test, tracker republish, M6); done on 2026-12-07 at the owner's request.
 - `bridge`: the M2 code (`phrases.py`, `cards.py`, `stats.py`, `server.py`) does not yet follow D1–D4; the M2 plan (`/10x-plan m2-mcp-readonly`) takes the updated contract as input.
 - M2 manual check on the local copy of the real collection: number of notes per phrase tag (`slowo`, `zwroty`, `kolokacja` may be zero) and per back format (key phrase or not).
 - Before M6: a one-off scheduled task that reads and writes the tracker database, to settle whether tasks can reach it.

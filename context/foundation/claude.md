@@ -80,7 +80,7 @@ Each task prompt names the skill and its part ("use the skill `slowa-dnia-anki`,
 
 Between M4 and M5 the connector is read-only: card prompts fall back to import files ([transitions.md](transitions.md), M4).
 
-At M6 the tracker is republished once (the "Zasady" change in infra phase E) with thin Anki prompts:
+At M6 the tracker is republished once (infra phase E2) with thin Anki prompts:
 
 - "Słowa dnia z Anki" and "Podsumowanie z Anki": only "use the skill `slowa-dnia-anki`" and the date; no copy of its rules, no tool names.
 - "Karty z rozmowy", words, the week's phrases, gotowiec file 3: what to card (how many, which type, which tags) and `add_cards` with structured fields; no HTML formats, no import file, no `sync`, no "Nagranie empty, my script records it later". Duplicates and ElevenLabs audio are the tool's job.
