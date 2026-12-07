@@ -13,6 +13,7 @@ The danger of a full sync is in its direction. An **upload** from the wrong side
 
 - anki-bridge **never uploads** a full sync.
 - On "full sync required" it **downloads** the collection into its working copy when that copy holds nothing unsynced: it is empty, or the last sync back succeeded and nothing changed since. It logs the download and goes on.
+- It does **not** download when the server's collection is empty (the library then asks for a full upload): it fails with `full_sync_required`.
 - In every other case (e.g. a write whose sync back failed) it fails with `full_sync_required`, as before, and a person resolves it from the desktop.
 
 ## Consequences

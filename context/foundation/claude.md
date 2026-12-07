@@ -106,7 +106,7 @@ At M6 the tracker is republished once ([transitions.md](transitions.md), M6 chec
 
 What Anki can tell the plan beyond the audit's contract, now in the bridge plan for M2 (`bridge/context/2026-12-04-anki-bridge-plan.md`):
 
-- `daily_phrases` gets a third group, `passive`: mature phrases (interval ≥ `MATURE_IVL`, 21 days) without the `aktywne` tag. `PASSIVE_N` (default 2) of the 8 places are kept for them, so phrases the owner knows from cards but has not used yet reach "5 do użycia". `why` = `failed` / `fresh` / `passive`.
+- `daily_phrases` gets a third group, `passive`: mature phrases (interval ≥ `MATURE_IVL`, 21 days) without the `aktywne` tag. They have places of their own (`PASSIVE_N`), so phrases the owner knows from cards but has not used yet reach "5 do użycia". `why` = `failed` / `fresh` / `passive`.
 - New read-only tool `today_status`: today's queue with deck limits, overdue cards, `done`, what was studied today (reviews, new, minutes), a forecast, `new_waiting` (backlog of unstudied new cards) and `last_review` (a stale value means a device has not synced).
 - `week_stats` adds minutes, young/mature retention, mature notes at the start and end of the range, and reviews and retention by deck and by note type.
 - Split set on 2026-12-07 (plan audit): M2 delivers what the M4 skill needs first; `week_stats` `minutes_per_day`, `mature`, `by_deck`, `by_note_type` and `today_status` `forecast` / `studied` come in M5 (bridge phase 6). Until then the skill shows 6 tiles and skips the deck tip.
