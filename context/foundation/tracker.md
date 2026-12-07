@@ -9,7 +9,7 @@ Snapshot as of 2026-12-07. The app spec (`app/README.md`) lists its modules; thi
 ## How it is built
 
 - **Plan content is code.** The 12 weeks (`WEEKS`: theme, goal, gotowiec topic, phrases, glue phrases, scene, listening and reading source, grammar), the word packs (`VOCAB`, 50 words a week in 5 packs), checkpoint questions and every prompt are JavaScript constants. Changing the plan means republishing the artifact.
-- **Plan versions by date.** v2 from 2026-11-10, v3 from 2026-11-23 (gotowiec every day, linking words of the week), stage 5 from 2026-12-03 (active words, replacement card). Older days are shown and counted by the rules of their version.
+- **Plan versions by date.** v2 from 2026-11-10, v3 from 2026-11-23 (gotowiec every day, linking words of the week), v4 from 2026-11-30 (quiet morning block and spoken block; from 2026-12-03 also active words), v5 from 2026-12-07 (replacement card). Older days are shown and counted by the rules of their version. "Version" is not "etap" (a stage of the program): see [glossary.md](glossary.md).
 - **Tabs:** Dziś, Tydzień, Plan, Słowa, Postępy, Więcej (mistakes, gotowiec, checkpoints, books, free-time ideas, rules, backup).
 - **Runtime capabilities:** `db` (the artifact database), `user` (the owner's id), `downloads` (backup and Anki import files). Without `db` it falls back to `localStorage` and shows "Zapisywane tylko w tej przeglądarce".
 

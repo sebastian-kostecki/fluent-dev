@@ -35,6 +35,7 @@ Anki (desktop, AnkiDroid, own sync server) holds cards and review history. **ank
 - Decisions: `context/foundation/decisions/`
 - Tracker today (prototype, its data and how Claude uses it): `context/foundation/tracker.md`
 - Claude inventory (skills, scheduled tasks, connectors): `context/foundation/claude.md`
+- Glossary of the learning routine: `context/foundation/glossary.md`
 - App spec draft: `context/foundation/app/README.md`
 - anki-bridge plan: `bridge/context/2026-12-04-anki-bridge-plan.md` (not yet committed in `bridge`)
 - Deployment plan: `infra/docs/superpowers/plans/2026-12-04-anki-bridge-deploy.md` (not yet committed in `infra`)

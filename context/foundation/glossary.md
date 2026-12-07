@@ -1,0 +1,25 @@
+# Glossary
+
+Terms of the learning routine as the tracker uses them. The Polish term is canonical: it is what the tracker's UI, its data and the owner use. Definitions come from the tracker's code and are checked against it (2026-12-07). Data fields refer to [tracker.md](tracker.md).
+
+The list covers the core terms only. Further tracker terms are added once the current plan has proven itself in practice.
+
+## Plan structure
+
+| Term | Meaning | Data |
+|------|---------|------|
+| **etap** (program stage) | A long phase of the learning program. **Etap 1** "Przełamanie bariery" = months 1–3 = the 12-week plan in the tracker. **Etap 2** (months 4–6): conversation without preparation. **Etap 3** (months 7–12): English at work. Etap 2 and 3 are not written yet; Claude writes etap 2 after the etap 1 test, and until then week 12 repeats. | page header |
+| **wersja planu, vN** (plan version) | A dated change of the rules inside etap 1. Each day is shown and counted by the rules of the version valid on its date. **v1** before 2026-11-10. **v2** from 2026-11-10. **v3** from 2026-11-23: a gotowiec step every day, łączniki tygodnia, free Sunday, plan day follows the calendar (Monday 2026-11-23 = week 4, day 1). **v4** from 2026-11-30: two fixed blocks (a quiet morning block and a spoken block); addition from 2026-12-03: active words (`used`) and cards that keep failing, from the Anki summary. **v5** from 2026-12-07 (week 6): karta zamienników instead of banned words, a warm-up with "5 do użycia", the AI interrupts at most 4 times. Not to be confused with etap. | constants in the page code; no field |
+
+## Terms
+
+| Term | Meaning | Data |
+|------|---------|------|
+| **gotowiec** | The weekly prepared speech: about 2 minutes (220–260 words) on the week's topic. Three steps: written, checked with the gotowiec prompt (which returns 3 files), recorded as an MP3 on the phone. Since v3 one step every day: Monday write and check; Tuesday read it twice with a stopwatch and open the AI conversation with it; Wednesday speak from the headings only; Thursday without notes, record, count pauses; Friday final recording, compare pauses with Thursday; Saturday optional listening; Sunday free. | `gotowce[week]`: `s` (steps), `p4` (Thursday pauses), `p7` (Friday pauses) |
+| **łączniki tygodnia** (linking words of the week) | Since v3: 5 linking words or phrases taken from the gotowiec check (its line "Łączniki tygodnia") and pasted into the gotowiec card. The oral drill partly practises them; they go to Anki as cards tagged `gotowiec lacznik`. | `gotowce[week].links` |
+| **5 do użycia** | Five words or phrases picked for today's conversation (at least 2 multi-word), each with an own sentence written in the morning. Sources: Claude's proposals from Anki (8 items, "hard" or "fresh") and alternatives of overused words. **The owner picks; Claude never sets them.** After the conversation the owner marks which ones the AI reported as used. Since v5 the conversation opens with a warm-up of 5 questions that invite them. | day `use` (picked), `used` (used); proposals in `anki` |
+| **oklepane słowa** (overused words) | Words the owner uses too often. After each conversation the AI lists them as lines "Overused: … / Try: … \| …", which the owner pastes into the tracker. Until v5 up to 5 of them per week were banned; since v5 they feed the karta zamienników. | day `over` [{`w`, `t`}]; until v5 `gotowce[week].ban` |
+| **karta zamienników** (replacement card) | Since v5: a weekly card of 5–8 overused words, each with two alternatives, plus fixed phrases for when a word does not come. Made on Friday for the next week from that week's "Overused / Try" lines; read in a whisper every morning. In the conversation the AI stops the owner briefly only at these words, and the owner repeats the sentence with an alternative. Evaluated after two weeks of use. | `gotowce[week].swap`; alternatives used that day: day `sw` |
+| **błąd tygodnia** (focus mistake) | One mistake pattern from "Moje błędy" the owner works on for a week. Changed when it hardly appears for a week, kept when it still does. The third-person `-s` ending is never the focus mistake: it is practised every day instead. | `errors.focus[week]` {`t`, `at`} |
+| **punkt kontrolny** (checkpoint) | A measurement on plan days 7, 26, 55 and 82 ("Start", "Miesiąc 1", "Miesiąc 2", "Miesiąc 3"); from week 4 on Friday (week 8: Saturday 2026-12-26, because Friday is Christmas). Two recordings: 2 minutes about yourself and your work without notes, and an answer to a random question. Measured: pauses, words per minute (fillers not counted), self-ratings. "Miesiąc 3" is also the etap 1 test. | day `check` |
+| **minimum, dzień minimum** (minimum day) | The fallback when the day's plan does not fit: 10 minutes, i.e. 5 minutes of voice conversation with the AI about the day and all phrases of the week said aloud twice. Counts toward the streak and moves the plan forward. Unlike a **dzień wolny** (rest day), which keeps the streak but does not move the plan. | day `min`, status `minimum`; rest day: `rest`, status `wolny` |
