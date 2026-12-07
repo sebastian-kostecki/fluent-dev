@@ -28,6 +28,7 @@ cd fluent-dev
 | [context/foundation/roadmap.md](context/foundation/roadmap.md) | Milestones from today's tracker to the app |
 | [context/foundation/workflow.md](context/foundation/workflow.md) | How work goes from a milestone to commits (10xDevs skill chain) |
 | [context/foundation/decisions/](context/foundation/decisions/) | Why things are the way they are |
+| [context/foundation/tracker.md](context/foundation/tracker.md) | How today's tracker artifact works, its data, and how each part moves to the app |
 | [context/foundation/app/README.md](context/foundation/app/README.md) | Spec draft of the future app (today's tracker as the prototype) |
 | `bridge/context/` | anki-bridge implementation plan and its changes |
 

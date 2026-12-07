@@ -27,7 +27,7 @@ Laravel + Inertia + Vue + PostgreSQL, deployed like the other kostecki.dev apps.
 
 ## Data in the prototype (to migrate)
 
-The tracker can export a JSON backup ("Pobierz kopię"). Current documents: daily logs (`d<date>`: tasks, minutes, status, rating, note, `use`, `over`, checkpoint), `errors`, `vocab`, `gotowce` (per week: steps, pauses, links, replacements), `books`, `anki` (today's phrases), `ankiStats` (weekly summary). Migration = import of that JSON into the app's tables.
+The tracker can export a JSON backup ("Pobierz kopię"). Current documents: daily logs (`d<date>`: tasks, minutes, status, rating, note, `use`, `over`, checkpoint), `errors`, `vocab`, `gotowce` (per week: steps, pauses, links, replacements), `books`, `anki` (today's phrases), `ankiStats` (weekly summary). Migration = import of that JSON into the app's tables. Full data shapes and the part-by-part path to the app: [`../tracker.md`](../tracker.md).
 
 ## Open questions for M8
 

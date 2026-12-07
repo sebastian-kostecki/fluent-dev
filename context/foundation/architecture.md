@@ -28,6 +28,8 @@
 - **After a conversation (phone, voice):** Claude lists mistakes and overused words and stores them in the app. On "add cards" it sends cards to anki-bridge (duplicates skipped, audio added). The app stores only the **note ids** of the new cards, linked to the mistakes that caused them.
 - **Friday:** Claude combines anki-bridge's weekly stats with the app's data (conversations, mistakes, overused words) and writes the weekly summary and the replacement card into the app.
 
+How the tracker works today and what moves to the app at which milestone: [tracker.md](tracker.md).
+
 ## Boundary rules
 
 1. **Only anki-bridge touches cards.** Neither the app nor Claude reaches Anki another way.
