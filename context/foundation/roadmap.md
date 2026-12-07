@@ -39,7 +39,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 
 - **Phases:** bridge 2.
 - **Change:** `bridge/context/changes/m2-mcp-readonly/`.
-- **Done when:** tests pass; `daily_phrases` on a local copy of the real collection gives a sensible list (the copy never leaves the machine); a request without a token gets 401; the work is committed and merged in `bridge`.
+- **Done when:** tests pass; `daily_phrases` on a local copy of the real collection gives a sensible list (the copy never leaves the machine); a request without a token gets 401; cloze notes (`Luka + Audio`) are read correctly; the work is committed and merged in `bridge`.
 
 ### M3. Images in CI, deployed to the VPS
 
@@ -54,7 +54,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 ### M5. Write tools, audio, backups, monitoring
 
 - **Phases:** bridge 6–7; infra C–D.
-- **Done when:** after a voice conversation on the phone, "dodaj karty do Anki" adds cards, skips a known duplicate, and the new cards play ElevenLabs audio after the next sync; a restore of the newest backup into a throwaway sync server lets the `test` profile sync; backup checks are green for 2 days; uptime checks watch `/health` (200) and `/mcp` without a token (401).
+- **Done when:** after a voice conversation on the phone, "dodaj karty do Anki" adds cards of both note types (basic and cloze), skips a known duplicate, and the new cards play ElevenLabs audio after the next sync; a restore of the newest backup into a throwaway sync server lets the `test` profile sync; backup checks are green for 2 days; uptime checks watch `/health` (200) and `/mcp` without a token (401).
 
 ### M6. Scheduled tasks
 

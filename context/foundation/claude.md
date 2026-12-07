@@ -2,7 +2,7 @@
 
 What Claude does in this project: skills, scheduled tasks, connectors and the prompts the tracker generates, and what each one reads and writes. Snapshot as of 2026-12-07, with the target state after M6 and M10.
 
-Claude keeps no state (architecture boundary rule 4): skills hold rules, everything that must last goes to the tracker (later the app) or to Anki. Skills and scheduled tasks live in the owner's claude.ai account, not in a repo. The skill holds the tracker's artifact id and the owner's user id. The tracker's link is in [tracker.md](tracker.md) (allowed in this private repo only); the user id is not needed in any doc, so this file writes `<user id>`.
+Claude keeps no state (architecture boundary rule 4): skills hold rules, everything that must last goes to the tracker (later the app) or to Anki. Skills and scheduled tasks live in the owner's claude.ai account, not in a repo. The skill's text is versioned in this repo: [`claude/skills/slowa-dnia-anki/SKILL.md`](../../claude/skills/slowa-dnia-anki/SKILL.md). Change it there first, then paste it into claude.ai, where it runs. It contains the tracker id and the owner's user id, which may appear in this private repo only, never in `bridge` or `infra`.
 
 Other connectors on the account (mail, drive and so on) are not part of this project and are not listed.
 
@@ -12,7 +12,7 @@ Other connectors on the account (mail, drive and so on) are not part of this pro
 
 | Skill | Trigger | Reads | Writes |
 |-------|---------|-------|--------|
-| `slowa-dnia-anki`, part "słowa dnia" | "słowa dnia z Anki" (by hand, in the morning) | Anki through the local MCP: phrase cards in `Angielski` failed in the last 7 days or with interval < 21 days; tracker: `use` of today and the last 3 days | tracker `anki` (8 proposals, `db_get` then set with `ifVersion`) |
+| `slowa-dnia-anki`, part "słowa dnia" | "słowa dnia z Anki" (by hand, in the morning) | Anki through the local MCP: phrase cards in `Angielski` failed in the last 7 days or with interval < 21 days; tracker: `use` of today and the last 3 days, `over` of recent days (may add 1–2 `Try` alternatives that exist as cards) | tracker `anki` (8 proposals, `db_get` then set with `ifVersion`) |
 | `slowa-dnia-anki`, part "podsumowanie" | "podsumowanie z Anki" (by hand, usually Friday) | Anki: review stats of this and last week, notes added this week, cards with 3+ lapses, cards failed this week, share of Easy ratings, count of `tag:aktywne`; tracker: `use` and `used` of this week's day documents | tracker `ankiStats` (6 tiles, `use`, `hard`, `tips`) |
 
 Never writes: a day's `use` (the owner picks), `over` (the owner pastes it).
@@ -35,9 +35,11 @@ The tracker generates prompts for each moment of the day; the owner copies them 
 | Moment | Claude reads | Claude writes |
 |--------|--------------|---------------|
 | Morning, "słowa dnia" (prompt variant of the skill) | Anki, tracker `use` | tracker `anki` |
-| Conversation, phrases before it, sparring, drill, diary, gotowiec check and preparation | only the prompt (content depends on week, day and plan version) | nothing; results go back by copy and paste |
-| After the conversation, "Karty z rozmowy" | the conversation | 3–5 cards to Anki through the local MCP, or a `.txt` import file |
-| Words, "add through MCP" | the week's word pack | cards to Anki with a duplicate check |
+| Conversation, phrases before it, sparring, diary, gotowiec check and preparation | only the prompt; the conversation prompt carries today's `use`, the replacement card and the focus mistake | nothing; results (mistakes, `Overused / Try`, `Mine / Better`, `Score`) go back by copy and paste |
+| Oral drill (prompt in "Moje błędy") | only the prompt, built from the focus mistake, linking words, open mistakes and, in part 2, the replacement card and `over` of the last 7 days | nothing |
+| After the conversation, "Karty z rozmowy" | the conversation | 3–5 cards to Anki through the local MCP (`Basic + Audio`, or cloze `Luka + Audio` for a one-word mistake), tag `aktywne` on used phrases; a `.txt` file only without Anki access |
+| Words, "add through MCP" | the week's word pack (words marked "not yet") | cards to Anki with a duplicate check |
+| Monday: week's phrases and gotowiec; Saturday: failed test words | the week's phrases, the checked gotowiec, the test result | cards to Anki (6 + 10 on Monday) |
 | Friday, "podsumowanie z Anki" | Anki, tracker day documents | tracker `ankiStats` |
 
 ## After M6
@@ -55,7 +57,7 @@ The local Anki MCP server is removed from Claude desktop at M4.
 
 ### Skills
 
-`slowa-dnia-anki` keeps both parts and the tracker details, but takes its Anki data from anki-bridge: `daily_phrases` with `exclude` = `use` of today and the last 3 days, and `week_stats` for the summary.
+`slowa-dnia-anki` keeps both parts and the tracker details, but takes its Anki data from anki-bridge: `daily_phrases` with `exclude` = `use` of today and the last 3 days, and `week_stats` for the summary. `Try` alternatives stay Claude's and the tracker's business: anki-bridge knows nothing about overused words.
 
 ### Scheduled tasks (M6)
 
@@ -69,11 +71,18 @@ Times are Europe/Warsaw.
 
 ### Prompts from the tracker
 
-- "Karty z rozmowy" and words: `add_cards` through anki-bridge (duplicates skipped, ElevenLabs audio added); no import files.
+- "Karty z rozmowy", words, Monday and Saturday cards: `add_cards` through anki-bridge (both note types, duplicates skipped, ElevenLabs audio added); no import files.
 - The local ElevenLabs script is replaced by `record_audio`; the tracker's "Zasady" tab drops imports and the script.
 - Other prompts unchanged.
 
-### To settle during M6
+### To settle (M2–M6)
+
+Skills and the tracker's prompts get a full audit on a clean context (change `skills-audit` here) before the M2 plan, because some findings change bridge contracts. Known leads:
+
+- The rules for picking 8 phrases exist twice: in the skill and in the tracker's "słowa dnia" prompt.
+- The skill's phrase tags lack `slowo` and `zwroty`, which the bridge plan's `PHRASE_TAGS` has.
+- Cloze cards (`Luka + Audio`) can carry phrase tags but have no bold answer to read `en` from; the bridge plan now reads them from the audio-text and hint fields.
+- The skill may add `Try` alternatives to the proposals, while the tracker already offers them itself.
 
 - `week_stats` returns no share of Easy ratings and no count of `tag:aktywne` notes, both used by the summary's tiles today. Either the skill gets them another way (e.g. `search_notes`), or `week_stats` grows; the latter is a bridge change.
 - Check that a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. If not, M6 needs a different place to write.
