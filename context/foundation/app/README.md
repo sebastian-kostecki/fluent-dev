@@ -35,3 +35,5 @@ The tracker can export a JSON backup ("Pobierz kopię"). Current documents: dail
 - Do plan contents (weeks, prompts, word packs) become data (editable in the app) or stay in code?
 - Phone use: responsive web is enough, or a PWA with offline support?
 - Visibility of the app repo: private, or public with the personal plan content moved to data?
+- Known but unused phrases (direction decided 2026-12-07, details for M8): Anki is for recall, the app for active use. The app keeps the history of used phrases by Anki note id (proposals carry `id` from M4) and adds 1–2 phrases that Anki knows well (interval ≥ 21 days) but that were never used in a conversation to the "5 do użycia" proposals. anki-bridge gets no new rule for this: the app reads candidate notes through `search_notes` and filters by its own history. Open: how many slots, and whether it needs paging beyond `search_notes`' limit of 100.
+- The Anki tag `aktywne` copies the app's "used" state into Anki. Once the app holds that history by note id, drop the tag: stop adding it, and take the "active words in Anki" tile from the app.
