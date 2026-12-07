@@ -30,6 +30,26 @@
 
 How the tracker works today and what moves to the app at which milestone: [tracker.md](tracker.md).
 
+## Security
+
+Main risks: someone else reading or changing the cards and the learning data, and losing cards. Concrete hosts, networks and firewall rules are in the private infra repo; here only the model. Why the machine-facing endpoints are outside Cloudflare Access: [decision 0004](decisions/0004-machine-endpoints-outside-access.md).
+
+| Endpoint | Called by | Authentication | Extra layers |
+|----------|-----------|----------------|--------------|
+| anki-bridge sync host | desktop Anki, AnkiDroid | sync server's own login (one user, hashed password) | Cloudflare proxy, firewall accepts only Cloudflare, container without internet access |
+| anki-bridge MCP host | claude.ai connector (chats, phone, scheduled tasks) | GitHub OAuth, allowlist of the owner's login; 401 without a token | Cloudflare proxy, firewall, security headers; uptime check alarms on anything but 401 |
+| App UI (M9) | the owner in a browser | Cloudflare Access or the app's own login (M8 decides) | as other kostecki.dev apps |
+| App MCP (M9) | claude.ai connector | same model as anki-bridge MCP | same |
+| Tracker (until M10) | the owner, Claude | claude.ai account; the artifact and its database are private to it | none of ours |
+
+**Accounts the whole system depends on:**
+
+- **claude.ai:** holds the tracker and its data, and the connector session; whoever has it can read the tracker and reach the cards through anki-bridge.
+- **GitHub:** its login is the only key to the MCP hosts.
+- **Secrets** (sync password, OAuth app, ElevenLabs key) live only in Vaultwarden and in `.env` on the VPS, never in a repo, image or log.
+
+**Damage limits by design:** anki-bridge has no delete tools (suspend only), never runs a full sync, and never touches note types or templates; the collection is backed up daily with a tested restore (M5).
+
 ## Boundary rules
 
 1. **Only anki-bridge touches cards.** Neither the app nor Claude reaches Anki another way.
