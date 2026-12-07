@@ -5,6 +5,8 @@ description: "Use for „słowa dnia z Anki” or „podsumowanie z Anki”, typ
 
 # Słowa dnia z Anki → tracker „Codzienny angielski”
 
+Wersja: 2026-12-07 (M4).
+
 Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy, i kilka, które zna z kart, ale jeszcze ich nie użył w rozmowie) jako propozycje w karcie „5 do użycia” w trackerze; w piątek podsumować tydzień w Anki. On sam klika frazy, których chce dziś użyć. Odpowiadaj po polsku, krótko.
 
 ## Wymagania
@@ -31,7 +33,7 @@ Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy
 ## Podsumowanie z Anki (piątek)
 1. Tydzień = od poniedziałku do niedzieli, w którym jest dzisiejsza data.
 2. Z anki-bridge:
-   - `week_stats` od poniedziałku do dziś: `reviews`, `avg`, `minutes`, `retention`, `retention_young`, `retention_mature`, `ratings`, `added`, `mature`, `by_deck`, `by_note_type`, `hard`, `failed_this_week`;
+   - `week_stats` od poniedziałku do dziś: `reviews`, `avg`, `minutes`, `retention`, `retention_young`, `retention_mature`, `ratings`, `added`, `hard`, `failed_this_week`, a gdy są w wyniku (od M5): `mature`, `by_deck`, `by_note_type`;
    - `week_stats` dla poprzedniego tygodnia (poniedziałek–niedziela): `reviews`, `minutes`, `retention`, `retention_mature` do porównania;
    - `today_status`: `new_waiting` (nowe karty, które jeszcze czekają na pierwszą naukę);
    - `search_notes` z `deck:Angielski tag:aktywne`, `limit` 1: pole `total` = aktywne słowa w Anki łącznie;
@@ -41,7 +43,7 @@ Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy
 4. Zapisz dokument `data/users/<id>/ankiStats` (`db_get` po wersję, potem `set` z `ifVersion`):
    `{ "date", "from" (poniedziałek), "to" (niedziela), "stats": [{ "l": etykieta, "v": wartość jako tekst, "h": krótki dopisek }], "use": [frazy], "hard": [{ "en", "pl", "wrong", "n" }], "tips": [2–3 krótkie rady po polsku] }`
    `hard` z `week_stats.hard`: `en`, `pl`, `wrong` bez zmian (bez `wrong`, gdy go nie ma), `n` = liczba pomyłek jako tekst. Tracker pokazuje `hard` w bloku „Moje błędy” z przyciskiem „Do moich błędów”.
-   W `stats` 7 kafelków, w tej kolejności:
+   W `stats` 7 kafelków, w tej kolejności (gdy `week_stats` nie zwraca `mature`, pomiń kafelek 5 i zapisz 6):
    1. powtórki od poniedziałku (h: średnia dziennie i minuty w tygodniu, minuty poprzedniego tygodnia);
    2. trafność (v: `retention`; h: dojrzałe `retention_mature` przy celu 88%, młode `retention_young`, poprzedni tydzień);
    3. odsetek ocen Easy (h: gdy ponad 30%, przypomnij zasadę: Easy tylko, gdy całe zdanie przychodzi od razu);
@@ -52,7 +54,7 @@ Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy
    Rady mają wynikać z liczb, na przykład:
    - rosnące powtórki albo minuty, albo `new_waiting` większe niż tydzień nauki → limit nowych kart około 15 dziennie albo mniej kart z rozmów;
    - trafność dojrzałych poniżej 88% → mniej Easy, trudne karty do „Moich błędów”;
-   - talia albo typ notatki z `by_deck` / `by_note_type` z co najmniej 20 powtórkami i trafnością o 5 punktów lub więcej niższą od całości → nazwij to źródło kart (np. karty z luką, karty z rozmów).
+   - gdy wynik ma `by_deck` / `by_note_type`: talia albo typ notatki z co najmniej 20 powtórkami i trafnością o 5 punktów lub więcej niższą od całości → nazwij to źródło kart (np. karty z luką, karty z rozmów).
    Bez ocen typu „świetnie” i bez wyrzutów.
 5. Tracker pokazuje to w zakładce Postępy oraz w piątek i sobotę w zakładce Dziś. W odpowiedzi: 2–3 zdania z najważniejszymi liczbami i jedna rada.
 

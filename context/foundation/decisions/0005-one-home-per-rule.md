@@ -5,7 +5,7 @@
 
 ## Context
 
-The skills audit (`context/changes/skills-audit/audit.md`) found the rules for picking "słowa dnia" in five places (the skill, the tracker's prompt, the bridge plan, the bridge code, two docs) and the card HTML formats in five tracker prompts, with the bridge plan knowing only two of five variants. The copies already differed, and the M4 switch would have left the skill and the prompts describing tools that no longer exist.
+The skills audit (`context/archive/skills-audit/audit.md`) found the rules for picking "słowa dnia" in five places (the skill, the tracker's prompt, the bridge plan, the bridge code, two docs) and the card HTML formats in five tracker prompts, with the bridge plan knowing only two of five variants. The copies already differed, and the M4 switch would have left the skill and the prompts describing tools that no longer exist.
 
 ## Decision
 

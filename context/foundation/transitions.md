@@ -12,6 +12,8 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 **Switch:** Saturday morning (target 2026-12-19), with a desktop backup made first (bridge plan, phase 4).
 
+**Go / no-go:** Thursday 2026-12-17 evening. Go only when M3's "Done when" holds and the nightly dump on the server runs (infra C1). Otherwise the next possible Saturday is 2027-01-02 (2026-12-26 is a checkpoint day), and the later targets move with it.
+
 | | Before | After |
 |-|--------|-------|
 | Anki sync | desktop and AnkiDroid with AnkiWeb | both with the own sync server; the daily habit is the same |

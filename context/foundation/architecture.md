@@ -7,7 +7,7 @@
 | Component | Responsible for | Owns | Does **not** | Interface |
 |-----------|-----------------|------|--------------|-----------|
 | **Anki** (AnkiDroid, desktop, own sync server) | spaced repetition | cards, review history, media | know about the plan, mistakes or the log | Anki apps, sync |
-| **anki-bridge** | the only programmatic access to cards: today's phrases, stats, adding cards with duplicate check, ElevenLabs audio, suspending | nothing (its working copy of the collection is disposable) | store plan or log data, delete cards, run a full sync | MCP for Claude; later REST for the app |
+| **anki-bridge** | the only programmatic access to cards: today's phrases, stats, adding cards with duplicate check, ElevenLabs audio, suspending | nothing (its working copy of the collection is disposable) | store plan or log data, delete cards, upload a full sync | MCP for Claude; later REST for the app |
 | **App** (today: the tracker artifact) | 12-week plan, day and tasks, daily log, mistakes, gotowce, "5 do użycia", overused words and the weekly replacement card, progress | everything except cards | touch Anki directly, copy cards | web UI (desktop and phone); later its own MCP |
 | **Claude** | conversations and corrections, preparing data, scheduled tasks | nothing except skills with rules | act as a data store | chat, voice, connectors |
 | **kostecki-dev-infra** | Traefik, networks, backups, monitoring | server configuration | contain application code | repo and deploy scripts |
@@ -48,7 +48,7 @@ Main risks: someone else reading or changing the cards and the learning data, an
 - **GitHub:** its login is the only key to the MCP hosts.
 - **Secrets** (sync password, OAuth app, ElevenLabs key) live only in Vaultwarden and in `.env` on the VPS, never in a repo, image or log.
 
-**Damage limits by design:** anki-bridge has no delete tools (suspend only), never runs a full sync, and never touches note types or templates; the collection is backed up daily with a tested restore (M5).
+**Damage limits by design:** anki-bridge has no delete tools (suspend only), never uploads a full sync (it only downloads into its own disposable working copy, [decision 0006](decisions/0006-bridge-redownloads-working-copy.md)), and never touches note types or templates; the collection is dumped nightly from the day it moves to the server (M4), with a tested restore before any tool can change it (M5).
 
 ## Boundary rules
 
