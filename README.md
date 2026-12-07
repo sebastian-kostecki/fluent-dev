@@ -31,6 +31,7 @@ cd fluent-dev
 | [context/foundation/tracker.md](context/foundation/tracker.md) | How today's tracker artifact works, its data, and how each part moves to the app |
 | [context/foundation/claude.md](context/foundation/claude.md) | What Claude does: skills, scheduled tasks, connectors, what each reads and writes |
 | [context/foundation/glossary.md](context/foundation/glossary.md) | Terms of the learning routine (gotowiec, "5 do użycia", etap vs plan version, ...) |
+| [context/foundation/transitions.md](context/foundation/transitions.md) | What changes in the daily routine at M4, M6, M10 and how to go back |
 | [context/foundation/app/README.md](context/foundation/app/README.md) | Spec draft of the future app (today's tracker as the prototype) |
 | `bridge/context/` | anki-bridge implementation plan and its changes |
 

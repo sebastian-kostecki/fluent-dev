@@ -1,0 +1,68 @@
+# Transitions
+
+What changes in the owner's daily routine at M4, M6 and M10, and how to go back. Milestones and targets: [roadmap.md](roadmap.md); terms: [glossary.md](glossary.md).
+
+## When to switch
+
+- On a weekend: M4 on a Saturday morning; M6 and M10 on a Sunday (the free day), so Monday starts the new way together with a new gotowiec.
+- Never on a Friday (karta zamienników, weekly summary) or on a checkpoint day (e.g. Saturday 2026-12-26).
+- A switch is done when its "Done when" in the roadmap holds; until then the old way stays available.
+
+## M4: own sync server and the anki-bridge connector
+
+**Switch:** Saturday morning (target 2026-12-19), with a desktop backup made first (bridge plan, phase 4).
+
+| | Before | After |
+|-|--------|-------|
+| Anki sync | desktop and AnkiDroid with AnkiWeb | both with the own sync server; the daily habit is the same |
+| "słowa dnia" / "podsumowanie z Anki" | only with desktop Anki open | from any device, computer off (skill through the connector) |
+| Cards from a conversation | local MCP or import file | **import file on the desktop until M5**: the connector is read-only until then and the local MCP is removed at M4 |
+| Tracker, prompts, day plan | | unchanged |
+
+**Go back when:** a full-sync prompt appears that you cannot explain, reviews or media are missing, or sync fails for more than a day.
+
+**How:**
+
+1. In desktop Anki and AnkiDroid, point sync back to AnkiWeb.
+2. Desktop: choose **Upload** on the full-sync prompt (the desktop holds the current collection; restore the backup from the switch day first only if the desktop collection itself is damaged). AnkiDroid: **Download**.
+3. Claude desktop: add the local stdio Anki MCP server back; the skill uses the local tools again.
+
+**Fallback window:** the AnkiWeb account is kept until **M7** (target 2027-01-17). It is not synced in the meantime: never sync any device with AnkiWeb while the own server is in use, or the collection splits in two.
+
+## M5 (short): cards straight to Anki
+
+"Karty z rozmowy" and the word packs go through `add_cards` (duplicates skipped, ElevenLabs audio added); no import files, no local ElevenLabs script. **Go back:** use the import file again; nothing to restore.
+
+## M6: scheduled tasks
+
+**Switch:** Sunday 2027-01-03 (set up the tasks); first morning run Monday 2027-01-04, first summary Friday 2027-01-08. Times: [claude.md](claude.md).
+
+| | Before | After |
+|-|--------|-------|
+| Morning | type "słowa dnia z Anki", wait for the proposals | at 5:45 the proposals are already under "5 do użycia"; picking stays manual |
+| Friday | type "podsumowanie z Anki" | the summary is in the tracker after 20:00 |
+| Typing by hand | | still works (same skill), e.g. to refresh |
+
+**Go back when:** a task misses two mornings in a row, writes proposals for the wrong date, or changes a day's `use`.
+
+**How:** pause or delete the scheduled tasks in claude.ai and type the requests by hand, as after M4. Nothing to restore: the tasks write only `anki` and `ankiStats`, which are overwritten every day or week. If a day's `use` was changed, pick again by hand.
+
+## M10: the app replaces the tracker
+
+**Parallel run:** 4 weeks, starting on the Sunday after M9 is done. The tracker stays the primary tool: every day goes into both; Claude and the scheduled tasks keep writing to the tracker. Whatever the app misses in daily use is fixed before the switch; if the 4 weeks show a gap, the parallel run is extended, not cut short.
+
+**Switch (Sunday):**
+
+1. "Pobierz kopię" in the tracker (final backup) and import it into the app.
+2. Scheduled tasks and the skill move to the app's MCP ([claude.md](claude.md), "After M10").
+3. The tracker becomes read-only: kept, not edited. Its "Zasady" tab and the skill point to the app.
+
+| | Before | After |
+|-|--------|-------|
+| Day plan, log, mistakes, "5 do użycia" | tracker | app, on the phone and the desktop |
+| Claude writes plan/log data to | the artifact database | the app's MCP |
+| Cards | anki-bridge | unchanged |
+
+**Go back when:** after the switch the app is unavailable for more than a day, or data is lost.
+
+**How:** move the scheduled tasks and the skill back to the tracker and continue there. The tracker has not changed since the final backup, so nothing to restore in it; days entered only in the app are copied over by hand. (An export from the app in the tracker's backup format would make this lossless, because "Wczytaj kopię" adds only missing days; whether the app gets one is an M8 question.)

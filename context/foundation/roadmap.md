@@ -20,6 +20,7 @@ Small steps; each milestone is useful on its own. Dates are targets, not promise
 - The tracker stays in use until M10. Nothing in the learning routine changes before the related milestone is done.
 - Start M8 only after M6 works for a few weeks: the routine should settle before it becomes an app.
 - Each milestone ends with a short note in the status column (date, what changed).
+- Switches of the daily routine (M4, M6, M10) follow [transitions.md](transitions.md): on a weekend, with a way back.
 - A milestone is done when every "Done when" line below holds, not when the code is merged.
 
 ## Milestones in detail
@@ -48,7 +49,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 ### M4. Real collection on own sync server, connector in claude.ai
 
 - **Phases:** bridge 4–5; infra E (connector part only).
-- **Done when:** desktop and AnkiDroid sync daily with the own server for a few days without a full-sync prompt; Claude on the phone gets today's phrases with the computer off; the local stdio Anki MCP server is removed from Claude desktop. The AnkiWeb account stays as a fallback for 2 weeks.
+- **Done when:** desktop and AnkiDroid sync daily with the own server for a few days without a full-sync prompt; Claude on the phone gets today's phrases with the computer off; the local stdio Anki MCP server is removed from Claude desktop. The AnkiWeb account stays as a fallback until M7, unsynced ([transitions.md](transitions.md)).
 
 ### M5. Write tools, audio, backups, monitoring
 
@@ -63,7 +64,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 ### M7. anki-bridge v1.0.0
 
 - **Phases:** bridge 8 (after 2 weeks of stable use).
-- **Done when:** a stranger understands the project from the README in 2 minutes and runs the dev stack with one command; `v1.0.0` is released with a changelog; demo material uses synthetic data only.
+- **Done when:** a stranger understands the project from the README in 2 minutes and runs the dev stack with one command; `v1.0.0` is released with a changelog; demo material uses synthetic data only; the AnkiWeb fallback from M4 ends.
 
 ### M8. App spec agreed
 
@@ -78,4 +79,4 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 ### M10. App replaces the tracker
 
 - **Where:** app + bridge (REST contract recorded as a decision here first).
-- **Done when:** the app uses anki-bridge over REST and stores note ids linked to mistakes; Claude and the scheduled tasks write to the app's MCP instead of the artifact database; the final tracker backup is imported and the tracker is read-only.
+- **Done when:** 4 weeks of parallel use with the tracker are behind ([transitions.md](transitions.md)); the app uses anki-bridge over REST and stores note ids linked to mistakes; Claude and the scheduled tasks write to the app's MCP instead of the artifact database; the final tracker backup is imported and the tracker is read-only.
