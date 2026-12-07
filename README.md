@@ -24,8 +24,11 @@ cd fluent-dev
 
 | File | Read when |
 |------|-----------|
-| [docs/architecture.md](docs/architecture.md) | Who owns what, how the pieces talk, boundary rules |
-| [docs/roadmap.md](docs/roadmap.md) | Milestones from today's tracker to the app |
-| [docs/decisions/](docs/decisions/) | Why things are the way they are |
-| [docs/app/README.md](docs/app/README.md) | Spec draft of the future app (today's tracker as the prototype) |
-| `bridge/docs/superpowers/plans/` | anki-bridge implementation plan |
+| [context/foundation/architecture.md](context/foundation/architecture.md) | Who owns what, how the pieces talk, boundary rules |
+| [context/foundation/roadmap.md](context/foundation/roadmap.md) | Milestones from today's tracker to the app |
+| [context/foundation/workflow.md](context/foundation/workflow.md) | How work goes from a milestone to commits (10xDevs skill chain) |
+| [context/foundation/decisions/](context/foundation/decisions/) | Why things are the way they are |
+| [context/foundation/app/README.md](context/foundation/app/README.md) | Spec draft of the future app (today's tracker as the prototype) |
+| `bridge/context/` | anki-bridge implementation plan and its changes |
+
+Docs follow the 10xDevs `context/` layout: `foundation/` for living docs, `changes/` for in-flight cross-cutting work, `archive/` for finished changes.

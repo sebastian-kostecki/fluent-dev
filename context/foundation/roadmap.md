@@ -11,7 +11,7 @@ Small steps; each milestone is useful on its own. Dates are targets, not promise
 | M5 | Write tools + audio; backups and monitoring | bridge phases 6–7 + infra phases C–D | |
 | M6 | Scheduled tasks: today's phrases every weekday, weekly summary on Friday | infra phase E | |
 | M7 | anki-bridge v1.0.0, showable README | bridge phase 8 | |
-| M8 | App spec agreed: MVP scope, data model, migration from the tracker | `docs/app/` | |
+| M8 | App spec agreed: MVP scope, data model, migration from the tracker | `context/foundation/app/` | |
 | M9 | App MVP: today's plan, daily log, mistakes, "5 do użycia", import of the tracker backup, MCP for Claude | app repo | |
 | M10 | App replaces the tracker; anki-bridge REST adapter for the app | app + bridge | |
 
