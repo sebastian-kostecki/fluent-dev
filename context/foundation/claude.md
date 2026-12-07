@@ -12,7 +12,7 @@ Other connectors on the account (mail, drive and so on) are not part of this pro
 
 | Skill | Trigger | Reads | Writes |
 |-------|---------|-------|--------|
-| `slowa-dnia-anki`, part "słowa dnia" | "słowa dnia z Anki" (by hand, in the morning) | Anki through the local MCP: phrase cards in `Angielski` failed in the last 7 days or with interval < 21 days; tracker: `use` of today and the last 3 days, `over` of recent days (may add 1–2 `Try` alternatives that exist as cards) | tracker `anki` (8 proposals, `db_get` then set with `ifVersion`) |
+| `slowa-dnia-anki`, part "słowa dnia" | "słowa dnia z Anki" (by hand, in the morning) | Anki through the local MCP: phrase cards (not cloze) in `Angielski` failed in the last 7 days or with interval < 21 days, `en` = the key phrase when the card has one; tracker: `use` of today and the last 3 days | tracker `anki` (8 proposals, `db_get` then set with `ifVersion`) |
 | `slowa-dnia-anki`, part "podsumowanie" | "podsumowanie z Anki" (by hand, usually Friday) | Anki: review stats of this and last week, notes added this week, cards with 3+ lapses, cards failed this week, share of Easy ratings, count of `tag:aktywne`; tracker: `use` and `used` of this week's day documents | tracker `ankiStats` (6 tiles, `use`, `hard`, `tips`) |
 
 Never writes: a day's `use` (the owner picks), `over` (the owner pastes it).
@@ -44,7 +44,7 @@ The tracker generates prompts for each moment of the day; the owner copies them 
 
 ## After M6
 
-Changes come in at M4 (connector), M5 (write tools) and M6 (scheduled tasks).
+Changes come in at M4 (connector and skill), M5 (write tools) and M6 (scheduled tasks, tracker republish). Which rule lives where is fixed by [decision 0005](decisions/0005-one-home-per-rule.md); the audit behind it: `context/changes/skills-audit/audit.md` (archived to `context/archive/skills-audit/` when done).
 
 ### Connectors
 
@@ -57,7 +57,12 @@ The local Anki MCP server is removed from Claude desktop at M4.
 
 ### Skills
 
-`slowa-dnia-anki` keeps both parts and the tracker details, but takes its Anki data from anki-bridge: `daily_phrases` with `exclude` = `use` of today and the last 3 days, and `week_stats` for the summary. `Try` alternatives stay Claude's and the tracker's business: anki-bridge knows nothing about overused words.
+`slowa-dnia-anki` switches to anki-bridge **at M4**, when the local MCP goes (draft: [`claude/drafts/slowa-dnia-anki/SKILL.md`](../../claude/drafts/slowa-dnia-anki/SKILL.md), pasted into claude.ai on the M4 switch day). It keeps both parts and the tracker details and holds only tracker rules; selection and reading of cards are anki-bridge's:
+
+- "słowa dnia": `daily_phrases` with `exclude` = `use` of today and the last 3 days; writes `anki` with the note `id` and `why` as returned (`failed` / `fresh`).
+- "podsumowanie": `week_stats` for this week (Monday to today) and the previous week, `search_notes` `total` for the `tag:aktywne` count; tiles, tips and the tracker's `use` / `used` stay in the skill.
+- Runs without a person: on a tool error it writes nothing and ends with one line naming the error; dates are Europe/Warsaw.
+- No `Try` alternatives: the tracker offers them itself ("Zamienniki do 5 do użycia"); anki-bridge knows nothing about overused words.
 
 ### Scheduled tasks (M6)
 
@@ -66,26 +71,39 @@ Times are Europe/Warsaw.
 | Task | When | Reads | Writes |
 |------|------|-------|--------|
 | Today's phrases | Mon–Fri 5:20 | tracker `use` of today and the last 3 days; anki-bridge `daily_phrases` | tracker `anki` (never a day's `use`) |
-| Weekly summary | Fri 20:00 | anki-bridge `week_stats`; tracker `use` and `used` of this week | tracker `ankiStats` |
+| Weekly summary | Fri 20:00 | anki-bridge `week_stats`, `search_notes` (`total`); tracker `use` and `used` of this week | tracker `ankiStats` |
+
+Each task prompt names the skill and its part ("use the skill `slowa-dnia-anki`, part …"), so it does not depend on the skill's trigger phrase.
 | Later, not in M6: duplicate scan and cards with 3+ lapses | Sunday, time not set | anki-bridge `search_notes`, `find_similar` | proposals only; where they are stored is not decided |
 
 ### Prompts from the tracker
 
-- "Karty z rozmowy", words, Monday and Saturday cards: `add_cards` through anki-bridge (both note types, duplicates skipped, ElevenLabs audio added); no import files.
-- The local ElevenLabs script is replaced by `record_audio`; the tracker's "Zasady" tab drops imports and the script.
-- Other prompts unchanged.
+Between M4 and M5 the connector is read-only: card prompts fall back to import files ([transitions.md](transitions.md), M4).
 
-### To settle (M2–M6)
+At M6 the tracker is republished once (the "Zasady" change in infra phase E) with thin Anki prompts:
 
-Skills and the tracker's prompts get a full audit on a clean context (change `skills-audit` here) before the M2 plan, because some findings change bridge contracts. Known leads:
+- "Słowa dnia z Anki" and "Podsumowanie z Anki": only "use the skill `slowa-dnia-anki`" and the date; no copy of its rules, no tool names.
+- "Karty z rozmowy", words, the week's phrases, gotowiec file 3: what to card (how many, which type, which tags) and `add_cards` with structured fields; no HTML formats, no import file, no `sync`, no "Nagranie empty, my script records it later". Duplicates and ElevenLabs audio are the tool's job.
+- `ANKI_HOW` names the anki-bridge connector; "Anki desktop must be open" goes.
+- Fixes from the audit: catch-up conversations get the v4/v5 extras like the daily prompt (otherwise "Karty z rozmowy" v5 asks for Better sentences that were never given); the Zasady tab drops imports and the 5–10 cards text, shows the current "Karty z rozmowy", and says the same about ElevenLabs as the routine; the drill says how part 1 works in voice mode; the Saturday conversation asks for used phrases once (in `Score`).
+- Conversation, sparring, drill and diary prompts are otherwise unchanged.
 
-- The rules for picking 8 phrases exist twice: in the skill and in the tracker's "słowa dnia" prompt.
-- The skill's phrase tags lack `slowo` and `zwroty`, which the bridge plan's `PHRASE_TAGS` has.
-- Cloze cards (`Luka + Audio`) can carry phrase tags but have no bold answer to read `en` from; the bridge plan now reads them from the audio-text and hint fields.
-- The skill may add `Try` alternatives to the proposals, while the tracker already offers them itself.
+### Settled by the skills audit (2026-12-07)
 
-- `week_stats` returns no share of Easy ratings and no count of `tag:aktywne` notes, both used by the summary's tiles today. Either the skill gets them another way (e.g. `search_notes`), or `week_stats` grows; the latter is a bridge change.
-- Check that a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. If not, M6 needs a different place to write.
+[`context/changes/skills-audit/audit.md`](../changes/skills-audit/audit.md), decisions D1–D8:
+
+- Selection rules for "słowa dnia" live only in anki-bridge from M4; the skill and the tracker no longer copy them.
+- `en`/`pl` come from the key phrase of a sentence card (`<small><b>key</b> = meaning</small>`), otherwise from the first bold text and the front.
+- Cloze notes are never "słowa dnia" candidates; `week_stats` reads them from their own fields.
+- `week_stats` grows generically: `ratings` (Easy share), `hard` = lapses ≥ `HARD_LAPSES` with `id` and `wrong`; `search_notes` returns `total` (the `tag:aktywne` count).
+- `why` = `failed` / `fresh`; `en` has no commas or semicolons (the tracker splits `use` on both).
+- `add_cards` takes structured fields and owns the HTML formats and the key-phrase duplicate check (M5).
+- The skill drops `Try` alternatives (done in the current skill text) and its tag list matches the bridge's `PHRASE_TAGS`.
+
+### Still open
+
+- Whether a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. Test with a one-off task before M6; if not, M6 needs a different place to write.
+- Whether `slowo`, `zwroty` and `kolokacja` exist on any card (no current prompt makes them): count notes per tag on the local copy of the collection during the M2 manual check.
 
 ## After M10
 

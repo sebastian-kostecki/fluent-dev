@@ -14,20 +14,22 @@ Cel: rano wybrać 8 fraz, które Sebastian ostatnio myli albo dopiero się uczy,
 ## Kroki
 1. Ustal dzisiejszą datę (lokalną) w formacie RRRR-MM-DD.
 2. W Anki (`findNotes`) pobierz kandydatów, tylko frazy i słówka, nie karty z błędami:
-   - trudne: `deck:Angielski -is:suspended -is:new rated:7:1 (tag:slowa OR tag:zwrot OR tag:fraza OR tag:lacznik OR tag:zamiennik OR tag:brakowalo OR tag:naturalniej OR tag:kolokacja)`
+   - trudne: `deck:Angielski -is:suspended -is:new -"note:Luka + Audio" rated:7:1 (tag:slowa OR tag:slowo OR tag:zwrot OR tag:zwroty OR tag:fraza OR tag:lacznik OR tag:zamiennik OR tag:brakowalo OR tag:naturalniej OR tag:kolokacja)`
    - świeże: to samo, ale `prop:ivl<21` zamiast `rated:7:1`.
-   Szczegóły notatek przez `notesInfo` (maks. 100 ID naraz).
-3. Wybierz 8 propozycji:
+   Szczegóły notatek przez `notesInfo` (maks. 100 ID naraz). Karty z luką (`Luka + Audio`) nie są kandydatami.
+3. Z każdej karty weź `en` i `pl`:
+   - karta zdaniowa ma na odwrocie frazę kluczową: `<small><b>fraza</b> = znaczenie</small>`. Wtedy `en` = ta fraza, `pl` = znaczenie po „=”. Nie bierz całego zdania z pierwszego pogrubienia;
+   - inaczej `en` = pierwsze pogrubienie na odwrocie (bez przykładu i HTML), `pl` = pierwsza linia przodu (bez „Powiedz po angielsku”, bez podpowiedzi w nawiasie i HTML);
+   - w `en` nie może być przecinka ani średnika (tracker dzieli listę „5 do użycia” po obu): w zdaniu je usuń, między wariantami wstaw „ / ”.
+4. Wybierz 8 propozycji:
    - najpierw trudne (pomyłka w ostatnich 7 dniach), potem świeże;
-   - co najmniej 5 z 8 to połączenia wyrazów (phrasal verbs, kolokacje, stałe zwroty), przydatne w rozmowie o pracy, rodzinie i codzienności;
-   - pomiń frazy, które były w `use` w dokumentach `d<data>` z ostatnich 3 dni (sprawdź `db_get`), oraz te z dzisiejszego `use`;
-   - bez przecinków w `en` (lista w trackerze dzieli się po przecinkach).
-   - `en` = sama fraza z pogrubionej odpowiedzi karty (bez przykładu i HTML), `pl` = krótkie znaczenie z przodu karty (bez podpowiedzi i HTML).
-4. Zapisz dokument `data/users/<id>/anki` przez `db_write`:
+   - co najmniej 5 z 8 to połączenia wyrazów (phrasal verbs, kolokacje, stałe zwroty, nie całe zdania), przydatne w rozmowie o pracy, rodzinie i codzienności;
+   - pomiń frazy, które były w `use` w dokumentach `d<data>` z ostatnich 3 dni (sprawdź `db_get`), oraz te z dzisiejszego `use`; porównuj bez wielkości liter i interpunkcji.
+5. Zapisz dokument `data/users/<id>/anki` przez `db_write`:
    `{ "date": "RRRR-MM-DD", "items": [{ "en": "…", "pl": "…", "why": "pomyłka w ostatnim tygodniu" | "świeża karta" }] }`
    Dokument już istnieje, więc najpierw `db_get` po wersję i użyj `set` z `ifVersion`.
-5. **Nigdy nie zmieniaj pola `use`** w dokumencie dnia: to wybór Sebastiana. Propozycje pokazują się w karcie „5 do użycia” tylko wtedy, gdy `date` w dokumencie `anki` = dzień oglądany w trackerze.
-6. W odpowiedzi: jedna linia, że propozycje są w trackerze, i lista 8 fraz (en = pl). Bez opisu kroków.
+6. **Nigdy nie zmieniaj pola `use`** w dokumencie dnia: to wybór Sebastiana. Propozycje pokazują się w karcie „5 do użycia” tylko wtedy, gdy `date` w dokumencie `anki` = dzień oglądany w trackerze.
+7. W odpowiedzi: jedna linia, że propozycje są w trackerze, i lista 8 fraz (en = pl). Bez opisu kroków.
 
 ## Podsumowanie z Anki (zwykle w piątek)
 
@@ -36,7 +38,7 @@ Gdy Sebastian pisze „podsumowanie z Anki”:
 2. Zbierz dane z Anki:
    - `review_stats` od poniedziałku (cała kolekcja) i dla poprzedniego tygodnia, do porównania: liczba powtórek, średnia dziennie, trafność (`retention.overall`).
    - nowe notatki: `findNotes` z `deck:Angielski added:N` (N = dni od poniedziałku włącznie z dziś).
-   - karty, które ciągle wracają: `deck:Angielski -is:suspended prop:lapses>=3`, a ich treść przez `notesInfo` (en = pogrubiona odpowiedź, pl = przód bez podpowiedzi).
+   - karty, które ciągle wracają: `deck:Angielski -is:suspended prop:lapses>=3`, a ich treść przez `notesInfo` (en i pl jak w kroku 3 słów dnia; karty z luką niżej).
    - oblane w tym tygodniu: `deck:Angielski -is:suspended rated:N:1`.
    - odsetek ocen Easy w tym tygodniu: z `review_stats`, `retention.by_rating.easy` podzielone przez sumę wszystkich ocen.
    - aktywne słowa w Anki: `findNotes` z `deck:Angielski tag:aktywne` (liczba łącznie).
@@ -49,4 +51,4 @@ Gdy Sebastian pisze „podsumowanie z Anki”:
 
 ## Oklepane słowa
 
-Tracker zapisuje je sam: Sebastian wkleja linie `Overused: … / Try: …` w bloku „Oklepane słowa” (pole `over` w dokumencie dnia). Nie zmieniaj ich. Wybierając słowa dnia, możesz dodać do propozycji 1–2 zamienniki (`Try`) z ostatnich dni, jeśli są w Anki jako karty.
+Tracker zapisuje je sam: Sebastian wkleja linie `Overused: … / Try: …` w bloku „Oklepane słowa” (pole `over` w dokumencie dnia). Nie zmieniaj ich i nie dodawaj zamienników do propozycji: tracker sam pokazuje je w „Zamienniki do 5 do użycia”.

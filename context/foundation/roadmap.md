@@ -39,7 +39,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 
 - **Phases:** bridge 2.
 - **Change:** `bridge/context/changes/m2-mcp-readonly/`.
-- **Done when:** tests pass; `daily_phrases` on a local copy of the real collection gives a sensible list (the copy never leaves the machine); a request without a token gets 401; cloze notes (`Luka + Audio`) are read correctly; the work is committed and merged in `bridge`.
+- **Done when:** tests pass; `daily_phrases` on a local copy of the real collection gives a sensible list (the copy never leaves the machine); a request without a token gets 401; cloze notes (`Luka + Audio`) are read correctly and sentence cards give their key phrase, not the whole sentence (contract as settled by the umbrella's `skills-audit`); the work is committed and merged in `bridge`.
 
 ### M3. Images in CI, deployed to the VPS
 
@@ -48,8 +48,8 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 
 ### M4. Real collection on own sync server, connector in claude.ai
 
-- **Phases:** bridge 4–5; infra E (connector part only).
-- **Done when:** desktop and AnkiDroid sync daily with the own server for a few days without a full-sync prompt; Claude on the phone gets today's phrases with the computer off; the local stdio Anki MCP server is removed from Claude desktop. The AnkiWeb account stays as a fallback until M7, unsynced ([transitions.md](transitions.md)).
+- **Phases:** bridge 4–5; infra E (connector part and the skill).
+- **Done when:** desktop and AnkiDroid sync daily with the own server for a few days without a full-sync prompt; Claude on the phone gets today's phrases with the computer off; the skill `slowa-dnia-anki` uses `daily_phrases` and `week_stats` (the M4 draft in `claude/drafts/`); the local stdio Anki MCP server is removed from Claude desktop. The AnkiWeb account stays as a fallback until M7, unsynced ([transitions.md](transitions.md)).
 
 ### M5. Write tools, audio, backups, monitoring
 
@@ -58,8 +58,8 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 
 ### M6. Scheduled tasks
 
-- **Phases:** infra E (skill and scheduled tasks).
-- **Done when:** on a Monday at 5:45 today's phrases are in the tracker and nothing was opened on the computer; on Friday the weekly summary (`ankiStats`) is in the tracker without being asked for; the skill `slowa-dnia-anki` uses `daily_phrases` and `week_stats`; the tracker's "Zasady" tab no longer lists imports or the local ElevenLabs script.
+- **Phases:** infra E (scheduled tasks; tracker republish).
+- **Done when:** on a Monday at 5:45 today's phrases are in the tracker and nothing was opened on the computer; on Friday the weekly summary (`ankiStats`) is in the tracker without being asked for; the tracker is republished with thin Anki prompts ([claude.md](claude.md), "Prompts from the tracker") and its "Zasady" tab no longer lists imports or the local ElevenLabs script.
 
 ### M7. anki-bridge v1.0.0
 

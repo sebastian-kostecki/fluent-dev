@@ -15,9 +15,9 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 | | Before | After |
 |-|--------|-------|
 | Anki sync | desktop and AnkiDroid with AnkiWeb | both with the own sync server; the daily habit is the same |
-| "słowa dnia" / "podsumowanie z Anki" | only with desktop Anki open | from any device, computer off (skill through the connector) |
-| Cards from a conversation | local MCP or import file | **import file on the desktop until M5**: the connector is read-only until then and the local MCP is removed at M4 |
-| Tracker, prompts, day plan | | unchanged |
+| "słowa dnia" / "podsumowanie z Anki" | only with desktop Anki open | from any device, computer off: paste the M4 skill ([`claude/drafts/slowa-dnia-anki/SKILL.md`](../../claude/drafts/slowa-dnia-anki/SKILL.md)) into claude.ai on the switch day, then move it over `claude/skills/slowa-dnia-anki/SKILL.md` and commit |
+| Cards, until M5 | local MCP or import file | the connector is read-only until M5 and the local MCP is gone, so every card source uses a file on the desktop: "Karty z rozmowy" — add "make the import file" when pasting it (with a read-only connector attached Claude may otherwise try to add); words and Saturday test words — "Plik do Anki"; Monday phrases — ask for an import file in the same format (the prompt has no file fallback); gotowiec — file 3. Tag `aktywne` is skipped until M5 |
+| Tracker, prompts, day plan | | unchanged (the tracker's prompts still name the old tools; the skill covers "słowa dnia" and "podsumowanie") |
 
 **Go back when:** a full-sync prompt appears that you cannot explain, reviews or media are missing, or sync fails for more than a day.
 
@@ -25,7 +25,7 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 1. In desktop Anki and AnkiDroid, point sync back to AnkiWeb.
 2. Desktop: choose **Upload** on the full-sync prompt (the desktop holds the current collection; restore the backup from the switch day first only if the desktop collection itself is damaged). AnkiDroid: **Download**.
-3. Claude desktop: add the local stdio Anki MCP server back; the skill uses the local tools again.
+3. Claude desktop: add the local stdio Anki MCP server back, and paste the previous skill text (the version of `claude/skills/slowa-dnia-anki/SKILL.md` before the switch, from git) into claude.ai.
 
 **Fallback window:** the AnkiWeb account is kept until **M7** (target 2027-01-17). It is not synced in the meantime: never sync any device with AnkiWeb while the own server is in use, or the collection splits in two.
 
