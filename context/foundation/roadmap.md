@@ -5,7 +5,7 @@ Small steps; each milestone is useful on its own. Dates are targets, not promise
 | # | Milestone | Target | Status |
 |---|-----------|--------|--------|
 | M1 | anki-bridge sync server runs locally, `test` profiles sync both ways | 2026-12-04 | **done** (2026-12-04) |
-| M2 | anki-bridge MCP read-only, locally, with GitHub OAuth | 2026-12-10 | in progress (since 2026-12-07) |
+| M2 | anki-bridge MCP read-only, locally, with GitHub OAuth | 2026-12-10 | **done** (2026-12-08): seven read tools, merged and pushed; the working copy syncs no media until the write tools (bridge phase 6) |
 | M3 | Images in CI, deployed to the VPS, reachable over HTTPS | 2026-12-17 | |
 | M4 | Real collection moved to own sync server; connector added in claude.ai | 2026-12-23 | |
 | M5 | Write tools + audio; backups and monitoring | 2027-01-03 | |
@@ -40,7 +40,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 ### M2. MCP server, read-only, locally
 
 - **Phases:** bridge 2.
-- **Change:** `bridge/context/changes/m2-mcp-readonly/` (scope in its `change.md`).
+- **Change:** `bridge/context/archive/2026-12-07-m2-mcp-readonly/` (scope in its `change.md`).
 - **Done when:** tests pass; `daily_phrases` on a local copy of the real collection gives a sensible list (the copy never leaves the machine); a request without a token gets 401; cloze notes (`Luka + Audio`) are read correctly and sentence cards give their key phrase, not the whole sentence (contract as settled by the umbrella's `skills-audit`); a "full sync required" on the MCP working copy recovers by itself when the copy holds nothing unsynced; the work is committed and merged in `bridge`. Left for M5 (bridge phase 6): `week_stats` `minutes_per_day`, `mature`, `by_deck`, `by_note_type`; `today_status` `forecast` and `studied`.
 
 ### M3. Images in CI, deployed to the VPS
