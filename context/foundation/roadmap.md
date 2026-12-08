@@ -6,7 +6,7 @@ Small steps; each milestone is useful on its own. Dates are targets, not promise
 |---|-----------|--------|--------|
 | M1 | anki-bridge sync server runs locally, `test` profiles sync both ways | 2026-12-04 | **done** (2026-12-04) |
 | M2 | anki-bridge MCP read-only, locally, with GitHub OAuth | 2026-12-10 | **done** (2026-12-08): seven read tools, merged and pushed; the working copy syncs no media until the write tools (bridge phase 6) |
-| M3 | Images in CI, deployed to the VPS, reachable over HTTPS | 2026-12-17 | |
+| M3 | Images in CI, deployed to the VPS, reachable over HTTPS | 2026-12-17 | **done** (2026-12-08): CI tests, smoke-tests and pushes both images to GHCR; the VPS runs bridge `6158aba` by full SHA (the bridge repo uses SHA-256 commit ids); the `test` profile syncs, `/mcp` without a token answers 401; the server holds only `test` until the nightly dump (M4) |
 | M4 | Real collection moved to own sync server; connector added in claude.ai | 2026-12-23 | |
 | M5 | Write tools + audio; backups and monitoring | 2027-01-03 | |
 | M6 | Scheduled tasks: today's phrases every weekday, weekly summary on Friday | 2027-01-08 | |
@@ -46,6 +46,7 @@ Phase numbers refer to two repo plans. Both live in sub-repos, so the links work
 ### M3. Images in CI, deployed to the VPS
 
 - **Phases:** bridge 3; infra A–B.
+- **Change:** `bridge/context/archive/2026-12-08-m3-images-deploy/` (scope and deviations in its `change.md`); deployment in the infra plan, phases A–B, and `infra/docs/anki-bridge.md`.
 - **Done when:** CI is green and both images are public on GHCR; the stack on the VPS runs a commit-SHA tag (not `latest`) and starts from the images with only `.env` and an override file; a dump from `scripts/dump-collection.sh` opens in Anki; the `test` profile syncs with the public sync endpoint; the public MCP endpoint without a token answers 401; memory use is measured and recorded in infra.
 
 ### M4. Real collection on own sync server, connector in claude.ai
