@@ -113,7 +113,7 @@ What Anki can tell the plan beyond the audit's contract, now in the bridge plan 
 
 ### Still open
 
-- Whether a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. Test in two halves: **by 2026-12-13** a one-off scheduled task in claude.ai that reads and writes the tracker database (needs no anki-bridge); on the M4 switch day the same with the connector. If either half fails, M6 (and the morning flow after M10) needs a different place to write; decide that before M4.
+- Whether a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. Test in two halves: **by 2026-12-11** (before the M4 switch on 2026-12-12) a one-off scheduled task in claude.ai that reads and writes the tracker database (needs no anki-bridge); on the M4 switch day the same with the connector. If either half fails, M6 (and the morning flow after M10) needs a different place to write; decide that before M4.
 - Whether `slowo`, `zwroty` and `kolokacja` exist on any card (no current prompt makes them): count notes per tag on the local copy of the collection during the M2 manual check.
 
 ## After M10

@@ -10,13 +10,15 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 ## M4: own sync server and the anki-bridge connector
 
-**Switch:** Saturday morning (target 2026-12-19), with a desktop backup made first (bridge plan, phase 4).
+**Switch:** Saturday morning 2026-12-12 (moved up from 2026-12-19 on 2026-12-08, when infra C1 was done early), with a desktop backup made first (bridge plan, phase 4).
 
-**Go / no-go:** Thursday 2026-12-17 evening. Go only when M3's "Done when" holds and the nightly dump on the server runs (infra C1). Otherwise the next possible Saturday is 2027-01-02 (2026-12-26 is a checkpoint day), and the later targets move with it.
+**Go / no-go:** Thursday 2026-12-10 evening. Go only when M3's "Done when" holds and the nightly dump on the server runs (infra C1: `journalctl -u anki-dump.service` shows the timer's runs since 2026-12-09 finished, and no failure alert came). Otherwise the next try is Saturday 2026-12-19 (go / no-go 2026-12-17), then 2027-01-02 (2026-12-26 is a checkpoint day), and the later targets move with it.
 
 **Switch-day checklist** (moved here from the infra plan's former phase E1):
 
+0. Desktop profiles `test` and `test2` sync with the own server as the same user: log them out of sync (Tools → Preferences → Syncing) or delete them first. After the real upload, a sync from one of them asks for a full sync, and **Upload** there would replace the real collection.
 1. Move the collection: bridge plan, phase 4 (desktop backup, Upload from the desktop, Download on AnkiDroid, check note count, media and a review from the phone).
+   - Right after it, dump on the server at once instead of waiting for the night: `sudo systemctl start anki-dump.service`; the log line `anki: opens in anki, N notes` must match the desktop's note count.
 2. claude.ai → Settings → Connectors: add the anki-bridge custom connector (`/mcp` on the MCP host; the host is in the infra plan, "Values for this deployment") and log in with GitHub.
 3. Remove the local stdio Anki MCP server from Claude desktop.
 4. Skill: as in the table below; after pasting, check that claude.ai shows the draft's version line.
