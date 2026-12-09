@@ -8,7 +8,7 @@ Small steps; each milestone is useful on its own. Dates are targets, not promise
 | M2 | anki-bridge MCP read-only, locally, with GitHub OAuth | 2026-12-10 | **done** (2026-12-08): seven read tools, merged and pushed; the working copy syncs no media until the write tools (bridge phase 6) |
 | M3 | Images in CI, deployed to the VPS, reachable over HTTPS | 2026-12-17 | **done** (2026-12-08): CI tests, smoke-tests and pushes both images to GHCR; the VPS runs bridge `6158aba` by full SHA (the bridge repo uses SHA-256 commit ids); the `test` profile syncs, `/mcp` without a token answers 401; the server holds only `test` until the nightly dump (M4) |
 | M4 | Real collection moved to own sync server; connector added in claude.ai | 2026-12-23 | in progress: infra C1 done (2026-12-08): nightly dump at 03:05 into staging, checked with the anki package, in the weekly off-site copy; first timer run 2026-12-09 |
-| M5 | Write tools + audio; backups and monitoring | 2027-01-03 | |
+| M5 | Write tools + audio; backups and monitoring | 2027-01-03 | in progress: infra C2 (2026-12-09): Backrest plan for the anki dump at 03:20, backup check at 03:45, restore test passed against the Backrest repository; checks must stay green for 2 days |
 | M6 | Scheduled tasks: today's phrases every weekday, weekly summary on Friday | 2027-01-08 | |
 | M7 | anki-bridge v1.0.0, showable README | 2027-01-17 | |
 | M8 | App spec agreed: MVP scope, data model, migration from the tracker | start when the entry rule below holds (not before ~2027-02-08), target 2 weeks after the start | |
