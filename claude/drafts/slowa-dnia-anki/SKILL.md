@@ -5,7 +5,7 @@ description: "Use for „słowa dnia z Anki” or „podsumowanie z Anki”, typ
 
 # Słowa dnia z Anki → tracker „Codzienny angielski”
 
-Wersja: 2026-12-07 (M4).
+Wersja: 2026-12-09 (M4).
 
 Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy, i kilka, które zna z kart, ale jeszcze ich nie użył w rozmowie) jako propozycje w karcie „5 do użycia” w trackerze; w piątek podsumować tydzień w Anki. On sam klika frazy, których chce dziś użyć. Odpowiadaj po polsku, krótko.
 
@@ -34,15 +34,15 @@ Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy
 1. Tydzień = od poniedziałku do niedzieli, w którym jest dzisiejsza data.
 2. Z anki-bridge:
    - `week_stats` od poniedziałku do dziś: `reviews`, `avg`, `minutes`, `retention`, `retention_young`, `retention_mature`, `ratings`, `added`, `hard`, `failed_this_week`, a gdy są w wyniku (od M5): `mature`, `by_deck`, `by_note_type`;
-   - `week_stats` dla poprzedniego tygodnia (poniedziałek–niedziela): `reviews`, `minutes`, `retention`, `retention_mature` do porównania;
+   - `week_stats` dla poprzedniego tygodnia, od poniedziałku do tego samego dnia tygodnia co dziś (w piątek: poniedziałek–piątek), żeby porównywać tyle samo dni: `reviews`, `minutes`, `retention`, `retention_mature`. Nie używaj pola `prev_week`: obejmuje dni tuż przed poniedziałkiem, nie poprzedni tydzień;
    - `today_status`: `new_waiting` (nowe karty, które jeszcze czekają na pierwszą naukę);
    - `search_notes` z `deck:Angielski tag:aktywne`, `limit` 1: pole `total` = aktywne słowa w Anki łącznie;
    - odsetek ocen Easy = `ratings.easy` podzielone przez sumę `ratings`.
    Trafność `null` (brak odpowiedzi na karty powtórkowe) pokazuj jako „brak”.
-3. Z trackera (`db_list` kolekcji użytkownika) weź pola `use` z dokumentów `d<data>` tego tygodnia. Frazy z „5 do użycia”, które pasują do `failed_this_week` (porównuj bez wielkości liter i interpunkcji), trafiają do listy `use`. Weź też pola `used` z tych samych dokumentów (frazy użyte w rozmowie): liczba różnych fraz to aktywne słowa tygodnia.
+3. Z trackera (`db_list` kolekcji użytkownika) weź pola `use` z dokumentów `d<data>` tego tygodnia. Frazy z „5 do użycia”, które pasują do pola `en` w `failed_this_week` (porównuj bez wielkości liter i interpunkcji), trafiają do listy `use`. Weź też pola `used` z tych samych dokumentów (frazy użyte w rozmowie): liczba różnych fraz to aktywne słowa tygodnia.
 4. Zapisz dokument `data/users/<id>/ankiStats` (`db_get` po wersję, potem `set` z `ifVersion`):
    `{ "date", "from" (poniedziałek), "to" (niedziela), "stats": [{ "l": etykieta, "v": wartość jako tekst, "h": krótki dopisek }], "use": [frazy], "hard": [{ "en", "pl", "wrong", "n" }], "tips": [2–3 krótkie rady po polsku] }`
-   `hard` z `week_stats.hard`: `en`, `pl`, `wrong` bez zmian (bez `wrong`, gdy go nie ma), `n` = liczba pomyłek jako tekst. Tracker pokazuje `hard` w bloku „Moje błędy” z przyciskiem „Do moich błędów”.
+   `hard` z `week_stats.hard`: `en`, `pl`, `wrong` bez zmian (bez `wrong`, gdy go nie ma), `n` = `lapses` (liczba pomyłek) jako tekst. Tracker pokazuje `hard` w bloku „Moje błędy” z przyciskiem „Do moich błędów”.
    W `stats` 7 kafelków, w tej kolejności (gdy `week_stats` nie zwraca `mature`, pomiń kafelek 5 i zapisz 6):
    1. powtórki od poniedziałku (h: średnia dziennie i minuty w tygodniu, minuty poprzedniego tygodnia);
    2. trafność (v: `retention`; h: dojrzałe `retention_mature` przy celu 88%, młode `retention_young`, poprzedni tydzień);
@@ -50,7 +50,7 @@ Cel: rano dać 8 fraz (te, które Sebastian ostatnio myli albo dopiero się uczy
    4. nowe notatki (h: ile nowych kart czeka, `new_waiting`);
    5. dojrzałe notatki (v: `mature.end`; h: zmiana w tym tygodniu, `mature.end` − `mature.start`, ze znakiem);
    6. aktywne słowa w tym tygodniu (z pól `used`; h: łącznie z tagiem aktywne w Anki);
-   7. liczba kart z 3+ pomyłkami (długość `hard`).
+   7. karty z 3+ pomyłkami łącznie (długość `hard`; h: „od początku nauki, nie z tego tygodnia”, a gdy jest ich 10, „pokazuję 10 najtrudniejszych”, bo anki-bridge zwraca najwyżej 10).
    Rady mają wynikać z liczb, na przykład:
    - rosnące powtórki albo minuty, albo `new_waiting` większe niż tydzień nauki → limit nowych kart około 15 dziennie albo mniej kart z rozmów;
    - trafność dojrzałych poniżej 88% → mniej Easy, trudne karty do „Moich błędów”;
