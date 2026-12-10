@@ -14,6 +14,8 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 **Go / no-go:** Thursday 2026-12-10 evening. Go only when M3's "Done when" holds and the nightly dump on the server runs (infra C1: `journalctl -u anki-dump.service` shows the timer's runs since 2026-12-09 finished, and no failure alert came). Otherwise the next try is Saturday 2026-12-19 (go / no-go 2026-12-17), then 2027-01-02 (2026-12-26 is a checkpoint day), and the later targets move with it.
 
+**Result (2026-12-10): go.** The timer's runs on 2026-12-09 and 2026-12-10 (03:05) finished and checked the dump (517 notes, 517 cards, 536 media files, integrity ok); no backup alert; `/health` 200 and `/mcp` without a token 401 (POST; a GET answers 405). The switch stays on Saturday 2026-12-12.
+
 **Switch-day checklist** (moved here from the infra plan's former phase E1):
 
 0. Desktop profiles `test` and `test2` sync with the own server as the same user: log them out of sync (Tools → Preferences → Syncing) or delete them first. After the real upload, a sync from one of them asks for a full sync, and **Upload** there would replace the real collection.
