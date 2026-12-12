@@ -27,10 +27,12 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 5. Scheduled-task test, connector half ([claude.md](claude.md), "Still open").
 6. From the phone, computer off: "słowa dnia z Anki" and "podsumowanie z Anki" work.
 
+**Result (2026-12-12): switched.** Server checks green before the start (dump and backup check of the night, no alerts, `/health` 200, `/mcp` 401). Desktop uploaded 567 notes, AnkiDroid downloaded them; the dump right after it read 567 notes, 567 cards, integrity ok. Note count, suspended cards, media and a phone review on the desktop checked; no full-sync prompt. Connector added, local stdio Anki MCP removed, M4 skill pasted (version line shown), scheduled-task test with the connector passed, "słowa dnia" and "podsumowanie" work from the phone with the computer off. The server still runs the read-only bridge (`6158aba`) until phase 6 is deployed.
+
 | | Before | After |
 |-|--------|-------|
 | Anki sync | desktop and AnkiDroid with AnkiWeb | both with the own sync server; the daily habit is the same |
-| "słowa dnia" / "podsumowanie z Anki" | only with desktop Anki open | from any device, computer off: paste the M4 skill ([`claude/drafts/slowa-dnia-anki/SKILL.md`](../../claude/drafts/slowa-dnia-anki/SKILL.md)) into claude.ai on the switch day, then move it over `claude/skills/slowa-dnia-anki/SKILL.md` and commit |
+| "słowa dnia" / "podsumowanie z Anki" | only with desktop Anki open | from any device, computer off: the M4 skill, pasted into claude.ai on the switch day (now [`claude/skills/slowa-dnia-anki/SKILL.md`](../../claude/skills/slowa-dnia-anki/SKILL.md)) |
 | Cards, until M5 | local MCP or import file | the connector is read-only until M5 and the local MCP is gone, so every card source uses a file on the desktop: "Karty z rozmowy" — add "make the import file" when pasting it (with a read-only connector attached Claude may otherwise try to add); words and Saturday test words — "Plik do Anki"; Monday phrases — ask for an import file in the same format (the prompt has no file fallback); gotowiec — file 3. Tag `aktywne` is skipped until M5 |
 | Tracker, prompts, day plan | | unchanged (the tracker's prompts still name the old tools; the skill covers "słowa dnia" and "podsumowanie") |
 

@@ -57,7 +57,7 @@ The local Anki MCP server is removed from Claude desktop at M4.
 
 ### Skills
 
-`slowa-dnia-anki` switches to anki-bridge **at M4**, when the local MCP goes (draft: [`claude/drafts/slowa-dnia-anki/SKILL.md`](../../claude/drafts/slowa-dnia-anki/SKILL.md), pasted into claude.ai on the M4 switch day). It keeps both parts and the tracker details and holds only tracker rules; selection and reading of cards are anki-bridge's:
+`slowa-dnia-anki` switches to anki-bridge **at M4**, when the local MCP goes (pasted into claude.ai on the M4 switch day, 2026-12-12; text: [`claude/skills/slowa-dnia-anki/SKILL.md`](../../claude/skills/slowa-dnia-anki/SKILL.md)). It keeps both parts and the tracker details and holds only tracker rules; selection and reading of cards are anki-bridge's:
 
 - "słowa dnia": `today_status` first (today's queue; `last_review` older than 36 hours means a device has probably not synced: the skill warns and goes on), then `daily_phrases` with `exclude` = `use` of today and the last 3 days; writes `anki` with the note `id` and `why` as returned (`failed` / `fresh` / `passive`), plus today's queue and `lastReview`.
 - "podsumowanie": `week_stats` for this week (Monday to today) and the previous week, `today_status` for `new_waiting`, `search_notes` `total` for the `tag:aktywne` count; tiles (7 instead of 6: minutes, young/mature retention and the mature count are new; the mature tile and the deck tip only from M5, when anki-bridge returns `mature`, `by_deck` and `by_note_type`), tips and the tracker's `use` / `used` stay in the skill.
@@ -113,7 +113,7 @@ What Anki can tell the plan beyond the audit's contract, now in the bridge plan 
 
 ### Still open
 
-- Whether a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. Test in two halves: **by 2026-12-11** (before the M4 switch on 2026-12-12) a one-off scheduled task in claude.ai that reads and writes the tracker database (needs no anki-bridge); on the M4 switch day the same with the connector. If either half fails, M6 (and the morning flow after M10) needs a different place to write; decide that before M4. **Tracker half passed on 2026-12-09:** a one-off scheduled task read `anki` and wrote a separate test document (`schedtest`, deleted afterwards) at 08:20 Europe/Warsaw; nothing else changed. The connector half is still open.
+- Whether a scheduled task can use both the anki-bridge connector and the tracker database without anyone present. Test in two halves: **by 2026-12-11** (before the M4 switch on 2026-12-12) a one-off scheduled task in claude.ai that reads and writes the tracker database (needs no anki-bridge); on the M4 switch day the same with the connector. If either half fails, M6 (and the morning flow after M10) needs a different place to write; decide that before M4. **Tracker half passed on 2026-12-09:** a one-off scheduled task read `anki` and wrote a separate test document (`schedtest`, deleted afterwards) at 08:20 Europe/Warsaw; nothing else changed. **Connector half passed on 2026-12-12** (M4 switch day): a one-off scheduled task called `today_status` through the anki-bridge connector and returned today's queue. Both halves passed, so M6 can write to the tracker from scheduled tasks.
 - Whether `slowo`, `zwroty` and `kolokacja` exist on any card (no current prompt makes them): count notes per tag on the local copy of the collection during the M2 manual check.
 
 ## After M10
