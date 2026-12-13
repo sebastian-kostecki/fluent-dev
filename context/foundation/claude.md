@@ -82,6 +82,9 @@ Between M4 and M5 the connector is read-only: card prompts fall back to import f
 
 At M6 the tracker is republished once ([transitions.md](transitions.md), M6 checklist) with thin Anki prompts:
 
+The card prompts (words, the week's phrases, "Karty z rozmowy", gotowiec file 3) already went to `add_cards` on 2026-12-13, ahead of M6 ([transitions.md](transitions.md), M5); the M6 republish does the rest of this list.
+
+
 - "Słowa dnia z Anki" and "Podsumowanie z Anki": only "use the skill `slowa-dnia-anki`" and the date; no copy of its rules, no tool names.
 - "Karty z rozmowy", words, the week's phrases, gotowiec file 3: what to card (how many, which type, which tags) and `add_cards` with structured fields; no HTML formats, no import file, no `sync`, no "Nagranie empty, my script records it later". Duplicates and ElevenLabs audio are the tool's job.
 - `ANKI_HOW` names the anki-bridge connector; "Anki desktop must be open" goes.
