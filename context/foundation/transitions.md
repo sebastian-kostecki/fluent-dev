@@ -50,6 +50,8 @@ What changes in the owner's daily routine at M4, M6 and M10, and how to go back.
 
 "Karty z rozmowy", the word packs, the Monday cards (week's phrases, gotowiec) and the Saturday test words go through `add_cards` (both note types, duplicates skipped, ElevenLabs audio added); no import files, no local ElevenLabs script. **Go back:** use the import file again; nothing to restore.
 
+**Result (2026-12-13): switched.** Bridge phase 6 deployed after the first nightly backup of the real collection was green. From the phone: 7 cards (3 sentences, 4 cloze) added with ElevenLabs audio in one call, a known phrase skipped, audio plays on the phone and on desktop. Cards go through `add_cards` from Monday 2026-12-14; the per-call recording limit (10) is checked with the first larger batch. Do not ask for new recordings of specific existing notes: that replaces the whole audio field, old recordings included (bridge follow-up F5).
+
 ## M6: scheduled tasks
 
 **Switch:** Sunday 2027-01-03 (set up the tasks); first morning run Monday 2027-01-04, first summary Friday 2027-01-08. Times: [claude.md](claude.md).
