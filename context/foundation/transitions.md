@@ -56,7 +56,9 @@ Until M6 the tracker's card prompts still name the local MCP, import files and "
 
 ## M6: scheduled tasks
 
-**Switch:** Sunday 2027-01-03 (set up the tasks); first morning run Monday 2027-01-04, first summary Friday 2027-01-08. Times: [claude.md](claude.md).
+**Switch:** Sunday 2026-12-20 (set up the tasks; moved up from 2027-01-03 on 2026-12-13, so the old card prompts with the `add_cards` line from M5 stay in use one week instead of three); first morning run Monday 2026-12-21, first summary Friday 2026-12-25 (Christmas Day; the task runs alone, nothing to do). Times: [claude.md](claude.md).
+
+**Go / no-go:** Thursday 2026-12-17 evening. Go only when M4 and M5 are done (roadmap "Done when") and the tracker republish (checklist step 3) is ready as a draft in `claude/drafts/`. Otherwise the next try is Sunday 2026-12-27 (go / no-go Wednesday 2026-12-23), then 2027-01-03 (go / no-go 2026-12-31), and the later targets move with it.
 
 **Switch-day checklist** (moved here from the infra plan's former phase E2, about 30 minutes):
 
