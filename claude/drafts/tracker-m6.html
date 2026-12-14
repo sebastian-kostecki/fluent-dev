@@ -664,7 +664,7 @@ FILE 2: tydzien-${wk}-elevenlabs.txt (plain text for my script nagranie_gotowca.
 - Write it so the voice reads it well: numbers and times in words (seven a.m.), no abbreviations or symbols, split product names into words if needed (PanelAlpha → Panel Alpha).
 
 FILE 3: tydzien-${wk}-anki.txt (10 Anki cards: 5 with linking words, 5 with phrases)
-If you can use the anki-bridge connector in this chat (tool add_cards), don't create file 3. Add the same 10 cards straight to my Anki instead, in one add_cards call: deck Angielski::Z rozmów, basic cards with a key, plain text, no HTML: native = the natural Polish sentence, en = the English sentence, key = {en: the linking word or phrase, native: its Polish meaning}, hint = "użyj: <the linking word or phrase>", tags = gotowiec lacznik or gotowiec fraza (as a list). Keep record_audio true (the default): the tool records the ElevenLabs audio, skips cards I already have and syncs by itself, so don't search first and don't sync. If audio.remaining is above 0, call record_audio with no note_ids and no query (no dry run, I accept the cost) until it is 0; never pass note_ids. Say in one line that the cards are in Anki and the recordings are done.
+If you can use the anki-bridge connector in this chat (tool add_cards), don't create file 3. Add the same 10 cards straight to my Anki instead, in one add_cards call: deck Angielski::Z rozmów, basic cards with a key, plain text, no HTML: native = the natural Polish sentence, en = the English sentence, key = {en: the linking word or phrase, native: its Polish meaning}, hint = "użyj: <the linking word or phrase>", tags = gotowiec lacznik or gotowiec fraza (as a list). Keep record_audio true (the default): the tool records the ElevenLabs audio, skips cards I already have and syncs by itself, so don't search first and don't sync. If audio.remaining is above 0, call record_audio with no note_ids and no query (no dry run, I accept the cost) until it is 0 or a call records nothing (then stop and tell me which failed and why); never pass note_ids. Say in one line that the cards are in Anki, and whether the recordings are done or some failed.
 - The 5 most useful sentences with linking words from point 6, then 5 sentences with the most useful multi-word phrases from point 5. All about my life or my work.
 - The first 5 lines must be exactly:
 #separator:tab
@@ -2446,7 +2446,7 @@ function renderBooks() {
 const ANKI_HOW = `Use the anki-bridge connector in this chat. It works from any device, my computer can be off. If you can't use it here, or you don't have the skill "slowa-dnia-anki", say so in one sentence and stop.`;
 const ANKI_ADD = `Use the anki-bridge connector in this chat (tool add_cards). It works from any device, my computer can be off. If you can't use it here, say so in one sentence and stop: don't make a file.`;
 const ANKI_AUDIO = `Call add_cards once with all the cards, with record_audio true (the default): the tool records the ElevenLabs audio itself. It skips cards I already have and syncs by itself: don't search first and don't sync.
-If the result shows audio.remaining above 0, call record_audio with no note_ids and no query (no dry run, I accept the cost) until remaining is 0. Never pass note_ids: that replaces existing recordings.`;
+If the result shows audio.remaining above 0, call record_audio with no note_ids and no query (no dry run, I accept the cost) until remaining is 0 or a call records nothing (then stop and tell me which failed and why). Never pass note_ids: that replaces existing recordings.`;
 function ankiWordsPrompt(wi, ids, what) {
   const list = ids.filter(id => WORDS[id]).map(id => { const w = WORDS[id]; return `- ${w.en} | ${w.pl} | ${w.ex} | tags: slowa t${w.wi + 1} p${w.pi + 1} ${ankiTag(VOCAB[w.wi][w.pi].l)}`; }).join("\n");
   return `Add these English words to my Anki as sentence cards: ${what}. I'm a PHP developer from Poland, my English is A2.
@@ -2461,7 +2461,7 @@ Call add_cards once with all the words, with record_audio true (the default): th
 - note (optional): one short note in Polish (a typical mistake of Polish speakers, or a preposition that goes with the word)
 - tags: the tags from the list below, split on spaces
 The tool skips words I already have and syncs by itself: don't search first and don't sync.
-If the result shows audio.remaining above 0, call record_audio with no note_ids and no query (no dry run, I accept the cost) until remaining is 0. Never pass note_ids: that replaces existing recordings.
+If the result shows audio.remaining above 0, call record_audio with no note_ids and no query (no dry run, I accept the cost) until remaining is 0 or a call records nothing (then stop and tell me which failed and why). Never pass note_ids: that replaces existing recordings.
 Then show a short table: English | Polish sentence | added or skipped, and one line: recordings done or how many failed. No other text.
 
 Words (English | Polish | example | tags):
@@ -2798,8 +2798,8 @@ function renderRules() {
     <p><b>Nagrania robi Claude przy dodawaniu kart.</b> Każdy prompt, który dodaje karty (słowa, zwroty tygodnia, karty z rozmowy, karty z gotowca, zamienniki z karty), dodaje je przez konektor anki-bridge, a ten od razu nagrywa angielskie zdanie głosem ElevenLabs i wpisuje nagranie do pola <b>Nagranie</b>. Na telefon przychodzi z następną synchronizacją. Na komputerze nic nie uruchamiasz.</p>
     <ul>
       <li><b>Karta bez nagrania</b> czyta pole Audio wbudowanym głosem Anki, jak dawniej.</li>
-      <li><b>Jedno dodanie nagrywa najwyżej 10 kart.</b> Resztę prompt każe Claude dograć od razu, aż nic nie zostanie.</li>
-      <li><b>Nie proś o nowe nagranie konkretnej karty.</b> Zastępuje ono całe pole Nagranie, razem ze starym nagraniem.</li>
+      <li><b>Jedno dodanie nagrywa najwyżej 10 kart.</b> Resztę prompt każe Claude dograć od razu, aż nic nie zostanie albo wywołanie niczego nie nagra (wtedy Claude poda błędy).</li>
+      <li><b>Nowe nagranie konkretnej karty</b> zastępuje tylko wcześniejsze nagranie ElevenLabs (plik <code>el_…</code>). Inna zawartość pola Nagranie zostaje, a Claude zgłosi wtedy błąd.</li>
       <li><b>Gotowiec</b> nagrywasz jak dotąd skryptem <code>nagranie_gotowca.py</code> (sekcja <a href="#z-gotowiec">Gotowiec</a>).</li>
     </ul>`);
   html += sec("gotowiec", "Gotowiec tygodnia i ElevenLabs", `

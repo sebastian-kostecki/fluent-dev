@@ -177,6 +177,25 @@ My words:
 `;
 }''' + html[j:]
 
+# ---- C8. Stop recording when a call records nothing (bridge m5-review-fixes) ----
+def rep_all(tag, old, new, count):
+    global html
+    n = html.count(old)
+    if n != count:
+        sys.exit(f"{tag}: expected {count} matches, found {n}")
+    html = html.replace(old, new)
+
+
+rep("C8a gotowiec recordings",
+    "until it is 0; never pass note_ids.",
+    "until it is 0 or a call records nothing (then stop and tell me which failed and why); never pass note_ids.")
+rep_all("C8b card recordings",
+    "until remaining is 0. Never pass note_ids",
+    "until remaining is 0 or a call records nothing (then stop and tell me which failed and why). Never pass note_ids", 2)
+rep("C8c gotowiec closing line",
+    "Say in one line that the cards are in Anki and the recordings are done.",
+    "Say in one line that the cards are in Anki, and whether the recordings are done or some failed.")
+
 # ---- C7. Zasady tab ----
 rep("C7a changelog",
     '''html += sec("zmiany", "Zmiany w planie", `<p class="lbl">Od 11 grudnia: słuchanie w pracy</p><ul>''',
@@ -222,8 +241,8 @@ html = html[:i] + '''  html += sec("nagrania", "Nagrania ElevenLabs w Anki", `
     <p><b>Nagrania robi Claude przy dodawaniu kart.</b> Każdy prompt, który dodaje karty (słowa, zwroty tygodnia, karty z rozmowy, karty z gotowca, zamienniki z karty), dodaje je przez konektor anki-bridge, a ten od razu nagrywa angielskie zdanie głosem ElevenLabs i wpisuje nagranie do pola <b>Nagranie</b>. Na telefon przychodzi z następną synchronizacją. Na komputerze nic nie uruchamiasz.</p>
     <ul>
       <li><b>Karta bez nagrania</b> czyta pole Audio wbudowanym głosem Anki, jak dawniej.</li>
-      <li><b>Jedno dodanie nagrywa najwyżej 10 kart.</b> Resztę prompt każe Claude dograć od razu, aż nic nie zostanie.</li>
-      <li><b>Nie proś o nowe nagranie konkretnej karty.</b> Zastępuje ono całe pole Nagranie, razem ze starym nagraniem.</li>
+      <li><b>Jedno dodanie nagrywa najwyżej 10 kart.</b> Resztę prompt każe Claude dograć od razu, aż nic nie zostanie albo wywołanie niczego nie nagra (wtedy Claude poda błędy).</li>
+      <li><b>Nowe nagranie konkretnej karty</b> zastępuje tylko wcześniejsze nagranie ElevenLabs (plik <code>el_…</code>). Inna zawartość pola Nagranie zostaje, a Claude zgłosi wtedy błąd.</li>
       <li><b>Gotowiec</b> nagrywasz jak dotąd skryptem <code>nagranie_gotowca.py</code> (sekcja <a href="#z-gotowiec">Gotowiec</a>).</li>
     </ul>`);
 ''' + html[j:]

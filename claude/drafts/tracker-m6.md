@@ -3,13 +3,13 @@
 Draft of checklist step 3 in [transitions.md](../../context/foundation/transitions.md), M6: the tracker republished once with thin Anki prompts ([claude.md](../../context/foundation/claude.md), "Prompts from the tracker"). Publish on the switch day, Sunday 2026-12-20, not before.
 
 - **Base:** live artifact `f4091992-2dfe-44b2-bef7-e439f2c01982`, version `1797164150-a55e`, read 2026-12-14 (411 377 bytes, sha256 `a6db3401…552624c`).
-- **Draft:** [`tracker-m6.html`](tracker-m6.html) (390 422 bytes, sha256 `57bce501…6b3e389`).
+- **Draft:** [`tracker-m6.html`](tracker-m6.html) (390 795 bytes, sha256 `f49e921e…2b92026`).
 - **Patch:** [`tracker-m6-patch.py`](tracker-m6-patch.py) makes the draft from the base: `python3 tracker-m6-patch.py <live.html> <out.html>`. Every change is an exact replacement that must match once, so on a changed base it stops at the change that no longer fits.
 - Data model, database and capabilities are unchanged: the page reads `anki` fields the skill has written since M4 (`id`, `why`, `today`, `lastReview`) and writes nothing new.
 
 ## Changes
 
-"Bullet" names the bullet in claude.md, "Prompts from the tracker", that the change satisfies. The card prompts switched on 2026-12-13 (words, week's phrases, "Karty z rozmowy", gotowiec file 3) are not touched.
+"Bullet" names the bullet in claude.md, "Prompts from the tracker", that the change satisfies. The card prompts switched on 2026-12-13 (words, week's phrases, "Karty z rozmowy", gotowiec file 3) are touched only by C8.
 
 | # | What | Where (function or section) | Why | Bullet |
 |---|------|-----------------------------|-----|--------|
@@ -30,9 +30,10 @@ Draft of checklist step 3 in [transitions.md](../../context/foundation/transitio
 | C6 | "Karty z własnej listy słówek" prompt: `add_cards` sentence cards in `Angielski::Słowa`, tags `slowa lista <topic>`, instead of a `.txt` import file | `ankiListPrompt` | the Zasady tab still offered an import through it | "the Zasady tab drops imports" |
 | C7a | Zasady, "Zmiany w planie": new entry "Od 21 grudnia" (proposals and summary by themselves, refresh by hand, Friday alternatives, cards straight to Anki, drill in voice) | `renderRules`, `zmiany` | the owner reads changes there | Zasady |
 | C7b–j | Zasady, "Słowa" and "Anki: co wpisywać": no import, no "Plik do Anki", 3–5 cards instead of 5–10, sources include the Monday cards and the Friday alternatives, audio from ElevenLabs, current "Karty z rozmowy" text (connector, no file) and its v5 prompt (`ankiPrompt([], true)` instead of the pre-v5 `ankiPrompt()`), tags `zamiennik` and `luka`, own word list through the connector | `renderRules`, `slowa`, `anki` | audit F15 | Zasady: "drops imports and the 5–10 cards text, shows the current Karty z rozmowy" |
-| C7k–l | Zasady, "Nagrania ElevenLabs w Anki": short text: cards get ElevenLabs audio when Claude adds them, 10 per call and the rest at once, never ask for a new recording of a specific card (bridge follow-up F5), gotowiec still by `nagranie_gotowca.py`. The setup, the routine and the code of the local `elevenlabs_anki.py` are gone, and so is `EL_SCRIPT` | `renderRules`, `nagrania`; const `EL_SCRIPT` | the owner chose a short text without the script on 2026-12-14; the script is in the artifact's version history | Zasady: "says the same about ElevenLabs as the routine" |
+| C7k–l | Zasady, "Nagrania ElevenLabs w Anki": short text: cards get ElevenLabs audio when Claude adds them, 10 per call and the rest at once, a new recording of a specific card replaces only an earlier ElevenLabs one (`el_`), gotowiec still by `nagranie_gotowca.py`. The setup, the routine and the code of the local `elevenlabs_anki.py` are gone, and so is `EL_SCRIPT` | `renderRules`, `nagrania`; const `EL_SCRIPT` | the owner chose a short text without the script on 2026-12-14; the script is in the artifact's version history | Zasady: "says the same about ElevenLabs as the routine" |
 | C7m–r | Zasady, "Gotowiec": only `nagranie_gotowca.py` reviews recordings; file 3 goes to Anki through the connector; the API key comes from the Windows variables (the setup lived in the removed section) | `renderRules`, `gotowiec` | as C7k | as C7k |
 | C7s–u | Zasady, "Po rozmowie": cards with ElevenLabs audio instead of "synchronizuje Anki"; no import file when the computer is off; drill part 1 said aloud | `renderRules`, `bledy` | as C7b, C5b | Zasady |
+| C8a–c | Card prompts that finish leftover recordings (words and week's phrases, "Karty z rozmowy", gotowiec file 3): stop when a call records nothing and report which failed and why | `ANKI_AUDIO` and the two literal copies of that sentence, the gotowiec prompt | `record_audio` since bridge `m5-review-fixes` (deployed 2026-12-14): a note that keeps failing can leave `remaining` above 0 | task brief: card prompts |
 
 ### Left as they are, on purpose
 
@@ -50,7 +51,7 @@ Draft of checklist step 3 in [transitions.md](../../context/foundation/transitio
 ## Checks done on 2026-12-14
 
 - The draft parses; its one script passes `node --check`.
-- `diff` against the base shows 44 hunks, each one a change above; nothing else differs.
+- `diff` against the base shows 47 hunks, each one a change above; nothing else differs. C7k, C7l and C8 were added later that day: the patch was run again on the same base and the script passes `node --check`.
 - The page script runs in node with stubbed `document` and `localStorage`; the changed functions were called with test data: `ankiPart` with no document, a document from 3 days ago (warning today, neutral line for a past day), today's document with `lastReview` 40 hours old (warning), fresh, `null` (warning "brak"), a pre-M4 document without `lastReview` and `today` (no warning, no queue line) and an empty list; `swapAnkiPrompt` (a word without alternatives is left out), `ankiListPrompt`, `drillPrompt`, Saturday `aiPrompt` with v5 (one used-list, in `Score`), `catchupBlock` (v5 extras present), `renderRules`.
 
 ## Switch day, Sunday 2026-12-20
