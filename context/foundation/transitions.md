@@ -60,6 +60,8 @@ The tracker's card prompts were switched to `add_cards` ahead of M6, on 2026-12-
 
 **Go / no-go:** Thursday 2026-12-17 evening. Go only when M4 and M5 are done (roadmap "Done when") and the tracker republish (checklist step 3) is ready as a draft in `claude/drafts/`. Otherwise the next try is Sunday 2026-12-27 (go / no-go Wednesday 2026-12-23), then 2027-01-03 (go / no-go 2026-12-31), and the later targets move with it.
 
+**Status (2026-12-14): draft ready.** Tracker republish made from live version `1797164150-a55e` ([`claude/drafts/tracker-m6.html`](../../claude/drafts/tracker-m6.html), changes and test list in [`tracker-m6.md`](../../claude/drafts/tracker-m6.md); if the live version changes before Sunday, re-run [`tracker-m6-patch.py`](../../claude/drafts/tracker-m6-patch.py) on it), and both task prompts ([`scheduled-tasks-m6.md`](../../claude/drafts/scheduled-tasks-m6.md)). Nothing published or created yet. Decided on 2026-12-14: the whole drill in voice mode (Polish sentence said once, slowly); Friday alternatives go to `Angielski::Z rozmów` with tags `zamiennik t<N>`; the Zasady section on ElevenLabs is a short text without the local script.
+
 **Switch-day checklist** (moved here from the infra plan's former phase E2, about 30 minutes):
 
 1. Both halves of the scheduled-task test have passed ([claude.md](claude.md), "Still open"). If not, stop and decide where M6 writes.
