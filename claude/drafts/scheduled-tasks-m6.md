@@ -1,6 +1,6 @@
 # Scheduled tasks for M6 (draft)
 
-The two tasks of [claude.md](../../context/foundation/claude.md), "Scheduled tasks (M6)", ready to paste into claude.ai on the switch day, Sunday 2026-12-20 ([transitions.md](../../context/foundation/transitions.md), M6 checklist step 2). Do not create them before that day.
+The two tasks of [claude.md](../../context/foundation/claude.md), "Scheduled tasks (M6)", ready to paste into claude.ai on the switch day, Sunday 2027-01-03 ([transitions.md](../../context/foundation/transitions.md), M6 checklist step 2). Do not create them before that day.
 
 Both use the skill `slowa-dnia-anki` as pasted on 2026-12-12 ([`claude/skills/slowa-dnia-anki/SKILL.md`](../skills/slowa-dnia-anki/SKILL.md), "Wersja: 2026-12-09 (M4)"). Each prompt names the skill and its part, so it does not depend on the trigger phrase. The skill already holds the tracker id, the document shapes and the rule for running without a person (on an error: write nothing, one line with the error).
 
@@ -17,7 +17,7 @@ Both use the skill `slowa-dnia-anki` as pasted on 2026-12-12 ([`claude/skills/sl
 | Reads | tracker `use` of today and the last 3 days; anki-bridge `today_status`, `daily_phrases` | anki-bridge `week_stats` (this week and the previous one), `today_status`, `search_notes` (`total`); tracker `use` and `used` of this week |
 | Writes | tracker `anki` only | tracker `ankiStats` only |
 
-First runs: Monday 2026-12-21 at 5:20 and Friday 2026-12-25 at 20:00 (Christmas Day; the task runs alone).
+First runs: Monday 2027-01-04 at 5:20 and Friday 2027-01-08 at 20:00.
 
 ## Prompt: Słowa dnia z Anki (Mon–Fri 5:20)
 

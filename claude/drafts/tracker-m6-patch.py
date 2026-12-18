@@ -199,7 +199,7 @@ rep("C8c gotowiec closing line",
 # ---- C7. Zasady tab ----
 rep("C7a changelog",
     '''html += sec("zmiany", "Zmiany w planie", `<p class="lbl">Od 11 grudnia: słuchanie w pracy</p><ul>''',
-    '''html += sec("zmiany", "Zmiany w planie", `<p class="lbl">Od 21 grudnia: słowa dnia i podsumowanie z Anki przychodzą same</p><ul>
+    '''html += sec("zmiany", "Zmiany w planie", `<p class="lbl">Od 4 stycznia: słowa dnia i podsumowanie z Anki przychodzą same</p><ul>
 <li><b>Od poniedziałku do piątku przed 5:45</b> zadanie w Claude wpisuje propozycje z Anki do „5 do użycia”. Wybierasz z nich jak dotąd. Karta ostrzeże, gdy propozycje nie są z dzisiaj albo gdy telefon dawno się nie synchronizował.</li>
 <li><b>W piątek po 20:00</b> podsumowanie z Anki jest w trackerze bez proszenia.</li>
 <li><b>Ręcznie nadal działa:</b> „słowa dnia z Anki” i „podsumowanie z Anki”, np. żeby odświeżyć po synchronizacji telefonu.</li>

@@ -56,13 +56,13 @@ The tracker's card prompts were switched to `add_cards` ahead of M6, on 2026-12-
 
 ## M6: scheduled tasks
 
-**Switch:** Sunday 2026-12-20 (set up the tasks; moved up from 2027-01-03 on 2026-12-13, so the old card prompts with the `add_cards` line from M5 stay in use one week instead of three); first morning run Monday 2026-12-21, first summary Friday 2026-12-25 (Christmas Day; the task runs alone, nothing to do). Times: [claude.md](claude.md).
+**Switch:** Sunday 2027-01-03 (set up the tasks; moved up from 2027-01-03 to 2026-12-20 on 2026-12-13, moved back to 2027-01-03 on 2026-12-18 by the owner: after the holidays, so the morning task starts with the first workday); first morning run Monday 2027-01-04, first summary Friday 2027-01-08. Times: [claude.md](claude.md).
 
-**Go / no-go:** Thursday 2026-12-17 evening. Go only when M4 and M5 are done (roadmap "Done when") and the tracker republish (checklist step 3) is ready as a draft in `claude/drafts/`. Otherwise the next try is Sunday 2026-12-27 (go / no-go Wednesday 2026-12-23), then 2027-01-03 (go / no-go 2026-12-31), and the later targets move with it.
+**Go / no-go:** Thursday 2026-12-31. Go only when M4 and M5 are done (roadmap "Done when") and the tracker republish (checklist step 3) is ready as a draft in `claude/drafts/`, rebuilt on the live version of that day. Otherwise the next try is Sunday 2027-01-10 (go / no-go Thursday 2027-01-07); a switch after about 2027-01-17 delays M8 (entry rule: M6 has run for 3 weeks).
 
 **Status (2026-12-14): draft ready.** Tracker republish made from live version `1797164150-a55e` ([`claude/drafts/tracker-m6.html`](../../claude/drafts/tracker-m6.html), changes and test list in [`tracker-m6.md`](../../claude/drafts/tracker-m6.md); if the live version changes before Sunday, re-run [`tracker-m6-patch.py`](../../claude/drafts/tracker-m6-patch.py) on it), and both task prompts ([`scheduled-tasks-m6.md`](../../claude/drafts/scheduled-tasks-m6.md)). Nothing published or created yet. Decided on 2026-12-14: the whole drill in voice mode (Polish sentence said once, slowly); Friday alternatives go to `Angielski::Z rozmów` with tags `zamiennik t<N>`; the Zasady section on ElevenLabs is a short text without the local script.
 
-**Go / no-go (2026-12-17): go.** M4 and M5 done on 2026-12-14, the draft is ready, the connector answers. Switch on Sunday 2026-12-20. The live tracker version is checked before publishing: the republish names `1797164150-a55e` as its base, and on any other version the patch script is re-run first.
+**Go / no-go (2026-12-17): go**, then **moved on 2026-12-18** to Sunday 2027-01-03 (owner's choice, see "Switch"). The live tracker changed on 2026-12-18, so the draft no longer matches its base `1797164150-a55e`: it is rebuilt once, on the go / no-go day (2026-12-31), by running the patch script on the live version of that day and fixing by hand any change that no longer applies. Tracker edits until then are fine; they are picked up by that rebuild.
 
 **Switch-day checklist** (moved here from the infra plan's former phase E2, about 30 minutes):
 
